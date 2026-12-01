@@ -1,523 +1,941 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="vi" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Piano Note Trainer</title>
+<title>Atelier Piano — Luyện Đọc Nốt & Cảm Âm Cổ Điển</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/vexflow@5.0.0/build/cjs/vexflow-core.js"></script>
 <style>
 @font-face{font-family:"Bravura";src:url("https://cdn.jsdelivr.net/npm/@vexflow-fonts/bravura/bravura.woff2") format("woff2");font-display:block;}
 @font-face{font-family:"Academico";src:url("https://cdn.jsdelivr.net/npm/@vexflow-fonts/academico/academico.woff2") format("woff2");font-display:block;}
-</style>
-<style>
+
 /* ============================================================
-   DESIGN TOKENS
+   CLASSICAL GRAND PIANO DESIGN SYSTEM
+   Concert Ebony (Dark) & Archival Ivory (Light)
    ============================================================ */
 :root{
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
-  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
-  --content-w: 1180px;
-  --ease: cubic-bezier(.2,.8,.2,1);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --ease: cubic-bezier(.22,.84,.24,1);
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+
 html[data-theme="dark"]{
-  --bg: #0B0D10;
-  --surface: #12161C;
-  --surface-2: #181D24;
-  --surface-3: #1E2530;
-  --border: #232A35;
-  --border-soft: #1B212B;
-  --text: #F2F4F7;
-  --text-2: #929BAA;
-  --text-3: #5D6472;
-  --accent: #7C8CFF;
-  --accent-strong: #6672E8;
-  --accent-soft: rgba(124,140,255,.13);
-  --accent-text: #C4CBFF;
-  --success: #3FBD86;
-  --success-soft: rgba(63,189,134,.13);
-  --error: #E5637A;
-  --error-soft: rgba(229,99,122,.13);
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.5);
-  --shadow-md: 0 6px 24px rgba(0,0,0,.35);
-  --staff-ink: #E8EAEE;
+  --bg: #11100E;
+  --bg-glow: radial-gradient(circle at 50% 0%, rgba(200,164,100,.09), transparent 62%);
+  --surface: #191714;
+  --surface-2: #221F1A;
+  --surface-3: #2B2720;
+  --border: #383228;
+  --border-soft: #27231C;
+  --text: #F4EFE6;
+  --text-2: #ADA393;
+  --text-3: #756C5E;
+  --accent: #C8A464;
+  --accent-strong: #DFBE82;
+  --accent-soft: rgba(200,164,100,.14);
+  --accent-text: #E6CA94;
+  --btn-ink: #16130E;
+  --felt: #8E2F36;
+  --success: #62AD84;
+  --success-soft: rgba(98,173,132,.15);
+  --error: #CF666C;
+  --error-soft: rgba(207,102,108,.15);
+  --staff-ink: #EFE9DD;
+  --shadow-card: 0 12px 34px rgba(0,0,0,.42);
+  --ivory-top: #FBF8F1;
+  --ivory-bot: #E7E0D2;
+  --ivory-active: #E8CF9C;
+  --ebony-top: #292622;
+  --ebony-bot: #12100E;
+  --ebony-active: #9B7B43;
 }
+
 html[data-theme="light"]{
-  --bg: #F6F6F8;
-  --surface: #FFFFFF;
-  --surface-2: #F1F2F5;
-  --surface-3: #E9EBEF;
-  --border: #E1E3E8;
-  --border-soft: #ECEDF1;
-  --text: #14171C;
-  --text-2: #5C6270;
-  --text-3: #8B93A1;
-  --accent: #4C57D6;
-  --accent-strong: #3C46B8;
-  --accent-soft: rgba(76,87,214,.08);
-  --accent-text: #4C57D6;
-  --success: #1E9E68;
-  --success-soft: rgba(30,158,104,.09);
-  --error: #D23A57;
-  --error-soft: rgba(210,58,87,.08);
-  --shadow-sm: 0 1px 2px rgba(20,23,28,.06);
-  --shadow-md: 0 10px 30px rgba(20,23,28,.08);
-  --staff-ink: #14171C;
+  --bg: #F5F0E6;
+  --bg-glow: radial-gradient(circle at 50% 0%, rgba(154,116,50,.08), transparent 62%);
+  --surface: #FCF9F2;
+  --surface-2: #EFE9DC;
+  --surface-3: #E4DCCB;
+  --border: #D4C9B4;
+  --border-soft: #E5DECFE6;
+  --text: #1E1A15;
+  --text-2: #655C4F;
+  --text-3: #948979;
+  --accent: #967030;
+  --accent-strong: #7B5A22;
+  --accent-soft: rgba(150,112,48,.11);
+  --accent-text: #7D5B21;
+  --btn-ink: #FCF9F2;
+  --felt: #8E2F36;
+  --success: #2C7E54;
+  --success-soft: rgba(44,126,84,.12);
+  --error: #B83D45;
+  --error-soft: rgba(184,61,69,.11);
+  --staff-ink: #201C16;
+  --shadow-card: 0 10px 28px rgba(35,28,16,.07);
+  --ivory-top: #FFFFFF;
+  --ivory-bot: #EAE3D4;
+  --ivory-active: #DFC288;
+  --ebony-top: #302C27;
+  --ebony-bot: #171512;
+  --ebony-active: #8C6A2E;
 }
+
 *{ box-sizing: border-box; }
-html,body{ height:100%; }
-body{
-  margin:0;
+html, body{
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  line-height: 1.5;
-  transition: background .2s var(--ease), color .2s var(--ease);
+  user-select: none;
 }
-h1,h2,h3,h4,p{ margin:0; }
-button{ font-family: inherit; }
-a{ color:inherit; }
-::selection{ background: var(--accent-soft); }
-.container{ max-width: var(--content-w); margin: 0 auto; padding: 0 var(--sp-6); }
-@media (max-width:640px){ .container{ padding: 0 var(--sp-4); } }
+body{
+  background-image: var(--bg-glow);
+  display: flex;
+  flex-direction: column;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+h1,h2,h3,h4,p{ margin: 0; }
+button, select{ font-family: inherit; }
 
-/* focus visibility */
 :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-/* reduced motion */
-@media (prefers-reduced-motion: reduce){
-  *{ animation-duration: .001ms !important; transition-duration: .001ms !important; }
-}
-
 /* ============================================================
-   NAV
+   TOP NAVIGATION BAR (Fixed Height)
    ============================================================ */
 .topnav{
-  position: sticky; top:0; z-index: 40;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px) saturate(120%);
+  flex: 0 0 60px;
+  height: 60px;
   border-bottom: 1px solid var(--border-soft);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  z-index: 30;
 }
 .topnav-inner{
-  display:flex; align-items:center; justify-content:space-between;
-  height: 64px;
+  max-width: 1180px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 .brand{
-  display:flex; align-items:center; gap: var(--sp-3);
-  font-weight: 600; font-size: 15px; letter-spacing: .01em;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
 }
 .brand-mark{
-  width: 28px; height:28px; border-radius: 7px;
-  background: linear-gradient(155deg, var(--accent), var(--accent-strong));
-  display:flex; align-items:center; justify-content:center;
-  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--felt);
 }
-.brand-mark svg{ width:16px; height:16px; }
+.brand-mark svg{ width: 17px; height: 17px; }
+.brand-title{
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+}
+.brand-sub{
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
 .navlinks{
-  display:flex; align-items:center; gap: 2px;
-  background: var(--surface); border: 1px solid var(--border-soft);
-  padding: 3px; border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  padding: 3px;
+  border-radius: 9px;
 }
 .navlinks button{
-  border:none; background:transparent; color: var(--text-2);
-  padding: 7px 14px; border-radius: 7px; font-size: 13.5px; font-weight: 500;
-  cursor:pointer; transition: background .15s var(--ease), color .15s var(--ease);
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  padding: 6px 13px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .16s var(--ease);
+  white-space: nowrap;
 }
 .navlinks button:hover{ color: var(--text); }
-.navlinks button.active{ background: var(--surface-3); color: var(--text); }
-.navright{ display:flex; align-items:center; gap: var(--sp-2); }
-.iconbtn{
-  width:34px; height:34px; border-radius: 9px; border:1px solid var(--border-soft);
-  background: var(--surface); color: var(--text-2); cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-  transition: color .15s, border-color .15s, background .15s;
-}
-.iconbtn:hover{ color: var(--text); border-color: var(--border); }
-.iconbtn svg{ width:16px; height:16px; }
-.levelchip{
-  display:flex; align-items:center; gap:8px;
-  border:1px solid var(--border-soft); background: var(--surface);
-  padding: 5px 11px 5px 5px; border-radius: 999px; cursor:pointer;
-}
-.levelchip .dot{
-  width:24px; height:24px; border-radius:50%; background: var(--accent-soft); color: var(--accent-text);
-  font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;
-}
-.levelchip .lv-text{ font-size:12.5px; color: var(--text-2); }
-@media (max-width: 860px){
-  .navlinks{ display:none; }
+.navlinks button.active{
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
 }
 
-/* mobile bottom nav */
+.navright{ display: flex; align-items: center; gap: 8px; }
+.iconbtn{
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--text-2);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s var(--ease);
+}
+.iconbtn:hover{ color: var(--accent-text); border-color: var(--accent); }
+.iconbtn svg{ width: 16px; height: 16px; }
+
+.levelchip{
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  padding: 4px 11px 4px 5px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.levelchip:hover{ border-color: var(--accent); }
+.levelchip .dot{
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.levelchip .lv-text{ font-size: 12px; color: var(--text-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Mobile bottom bar */
 .bottomnav{
-  display:none;
-  position: fixed; bottom:0; left:0; right:0; z-index: 40;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(10px);
+  display: none;
+  flex: 0 0 58px;
+  background: var(--surface);
   border-top: 1px solid var(--border-soft);
-  padding: 6px var(--sp-3) calc(6px + env(safe-area-inset-bottom));
+  z-index: 30;
 }
-.bottomnav-inner{ display:flex; justify-content:space-between; }
+.bottomnav-inner{ display: flex; height: 100%; }
 .bottomnav button{
-  flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
-  background:none; border:none; color: var(--text-3); padding: 6px 2px; cursor:pointer;
-  font-size: 10.5px; font-weight:500;
+  flex: 1;
+  border: none; background: none;
+  color: var(--text-3);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 10px; font-weight: 600; cursor: pointer;
 }
-.bottomnav button svg{ width:19px; height:19px; }
+.bottomnav button svg{ width: 17px; height: 17px; }
 .bottomnav button.active{ color: var(--accent-text); }
-@media (max-width: 860px){
-  .bottomnav{ display:block; }
-  body{ padding-bottom: 64px; }
+
+@media (max-width: 920px){
+  .navlinks{ display: none; }
+  .bottomnav{ display: block; }
 }
 
 /* ============================================================
-   GENERIC ELEMENTS
+   VIEWPORT STAGE & PAGINATED DECK (NO SCROLLING!)
    ============================================================ */
-.page{ padding: var(--sp-10) 0 var(--sp-16); animation: fadein .25s var(--ease); }
-@keyframes fadein{ from{ opacity:0; transform: translateY(4px);} to{ opacity:1; transform:none; } }
+.stage-wrap{
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 22px 18px;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 640px){
+  .stage-wrap{ padding: 12px 14px; }
+}
 
-.eyebrow{ font-size: 12.5px; color: var(--text-2); font-weight: 500; }
-.h-title{ font-size: 30px; font-weight: 650; letter-spacing:-.01em; line-height:1.2; }
-.h-sub{ margin-top:8px; color: var(--text-2); font-size:15px; max-width: 560px; }
+.deck{
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  animation: pageTurn .26s var(--ease);
+}
+@keyframes pageTurn{
+  from{ opacity: 0; transform: translateX(10px); }
+  to{ opacity: 1; transform: translateX(0); }
+}
 
+.deck-header{
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 11px;
+}
+.eyebrow{
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.h-serif{
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  margin-top: 2px;
+}
+.h-sub{
+  font-size: 13px;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+.deck-body{
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.deck-footer{
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+}
+
+/* Pagination controls */
+.pager{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-dots{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+}
+.page-dot{
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--text-3);
+  font-size: 11px; font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.page-dot:hover{ border-color: var(--border); color: var(--text); }
+.page-dot.active{
+  background: var(--accent);
+  color: var(--btn-ink);
+  border-color: var(--accent);
+}
+.page-indicator{
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-2);
+}
+
+/* ============================================================
+   BUTTONS, CARDS & CONTROLS
+   ============================================================ */
 .btn{
-  border-radius: 10px; border:1px solid transparent; cursor:pointer;
-  font-weight:600; font-size:14px; padding: 11px 20px;
-  transition: background .15s var(--ease), border-color .15s var(--ease), transform .05s;
-  display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 17px;
+  transition: all .16s var(--ease);
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  white-space: nowrap;
 }
 .btn:active{ transform: translateY(1px); }
-.btn-primary{ background: var(--accent); color:#fff; }
+.btn-primary{
+  background: var(--accent);
+  color: var(--btn-ink);
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+}
 .btn-primary:hover{ background: var(--accent-strong); }
-.btn-secondary{ background: var(--surface-2); border-color: var(--border); color: var(--text); }
-.btn-secondary:hover{ border-color: var(--text-3); }
-.btn-ghost{ background:transparent; color: var(--text-2); }
-.btn-ghost:hover{ color: var(--text); background: var(--surface-2); }
-.btn-block{ width:100%; }
-.btn[disabled]{ opacity:.5; cursor:not-allowed; }
-.btn-sm{ padding: 7px 13px; font-size: 13px; }
+.btn-secondary{
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover{ border-color: var(--accent); color: var(--accent-text); }
+.btn-ghost{
+  background: transparent;
+  border-color: var(--border-soft);
+  color: var(--text-2);
+}
+.btn-ghost:hover{ color: var(--text); border-color: var(--border); background: var(--surface); }
+.btn-sm{ padding: 6px 12px; font-size: 12px; }
+.btn[disabled]{ opacity: .4; pointer-events: none; }
 
 .card{
-  background: var(--surface); border:1px solid var(--border-soft);
-  border-radius: var(--radius-md); padding: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
 }
 
-.grid-stats{ display:grid; grid-template-columns: repeat(4,1fr); gap: var(--sp-4); }
-@media (max-width: 900px){ .grid-stats{ grid-template-columns: repeat(2,1fr); } }
-.stat-card{
-  background: var(--surface); border:1px solid var(--border-soft); border-radius: var(--radius-md);
-  padding: var(--sp-4) var(--sp-5);
+.stats-row{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
 }
-.stat-label{ font-size:12px; color: var(--text-2); font-weight:500; }
-.stat-value{ font-size: 26px; font-weight: 650; margin-top:6px; letter-spacing:-.01em; }
-.stat-sub{ font-size:12px; color: var(--text-3); margin-top:4px; }
-
-.section-title{ font-size: 13px; font-weight:600; color: var(--text-2); margin: var(--sp-10) 0 var(--sp-3); }
-.divider{ height:1px; background: var(--border-soft); margin: var(--sp-6) 0; }
-
-.empty-state{
-  border:1px dashed var(--border); border-radius: var(--radius-md);
-  padding: var(--sp-10) var(--sp-6); text-align:center; color: var(--text-2);
+@media (max-width: 780px){ .stats-row{ grid-template-columns: repeat(2, 1fr); } }
+.stat-box{
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+  position: relative;
+  overflow: hidden;
 }
-.empty-state .h4{ color: var(--text); font-weight:600; font-size:14.5px; margin-bottom:6px; }
-
-.toast-host{ position:fixed; top: 76px; right: var(--sp-5); z-index: 100; display:flex; flex-direction:column; gap:8px; }
-.toast{
-  background: var(--surface-3); border:1px solid var(--border); color: var(--text);
-  padding: 10px 14px; border-radius: 10px; font-size:13.5px; box-shadow: var(--shadow-md);
-  animation: toastin .18s var(--ease);
-  max-width: 280px;
+.stat-box::before{
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: .55;
 }
-@keyframes toastin{ from{ opacity:0; transform: translateX(8px);} to{opacity:1; transform:none;} }
+.stat-label{ font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); font-weight: 600; }
+.stat-val{ font-family: var(--font-serif); font-size: 28px; font-weight: 700; margin-top: 2px; line-height: 1.1; }
+.stat-sub{ font-size: 11.5px; color: var(--text-3); margin-top: 3px; }
 
 /* ============================================================
-   HOME
+   INTERACTIVE GRAND PIANO KEYBOARD
    ============================================================ */
-.hero-row{ display:flex; align-items:flex-end; justify-content:space-between; gap: var(--sp-6); flex-wrap:wrap; }
-.hero-actions{ display:flex; gap: var(--sp-3); }
-.quickpick{ display:flex; gap: var(--sp-2); flex-wrap:wrap; margin-top: var(--sp-6); }
-.pill{
-  border:1px solid var(--border-soft); background: var(--surface); color: var(--text-2);
-  padding: 8px 14px; border-radius: 999px; font-size: 13px; cursor:pointer; font-weight:500;
+.piano-console{
+  background: linear-gradient(180deg, #1E1B17, #13110E);
+  border: 1px solid #3A3328;
+  border-radius: 12px;
+  padding: 10px 14px 14px;
+  box-shadow: 0 14px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
 }
-.pill:hover{ color:var(--text); border-color: var(--border); }
-.pill.active{ background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+.piano-console-bar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 4px;
+  color: #D8CEBE;
+  font-size: 11.5px;
+}
+.piano-console-brand{
+  font-family: var(--font-serif);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #D5B475;
+  font-weight: 600;
+  font-size: 12px;
+}
+.piano-readout{
+  font-variant-numeric: tabular-nums;
+  color: #ADA393;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(200,164,100,.24);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+}
+.piano-felt{
+  height: 4px;
+  background: linear-gradient(90deg, #691D22, #9E333B, #691D22);
+  border-radius: 2px 2px 0 0;
+}
+.piano-keys-wrap{
+  position: relative;
+  height: 138px;
+  display: flex;
+  user-select: none;
+  touch-action: manipulation;
+}
+.pkey-white{
+  flex: 1;
+  position: relative;
+  background: linear-gradient(180deg, var(--ivory-top) 0%, var(--ivory-bot) 100%);
+  border: 1px solid #8E8577;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 8px;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.12), 0 3px 5px rgba(0,0,0,.25);
+  transition: transform .06s ease, background .08s ease, box-shadow .06s ease;
+  z-index: 1;
+}
+.pkey-white:hover{
+  background: linear-gradient(180deg, #FFFDF9 0%, #EFE6D5 100%);
+}
+.pkey-white.pressed, .pkey-white.highlight{
+  background: linear-gradient(180deg, #F6E6C4 0%, var(--ivory-active) 100%);
+  transform: translateY(3px);
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.18), 0 1px 2px rgba(0,0,0,.2);
+}
+.pkey-white .k-solf{
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #3A3328;
+  line-height: 1;
+}
+.pkey-white .k-let{
+  font-size: 9.5px;
+  color: #7D7364;
+  margin-top: 2px;
+}
+.pkey-white .k-hint{
+  position: absolute;
+  top: 8px;
+  font-size: 9px;
+  color: #9A8F7E;
+  font-weight: 600;
+}
+
+.pkey-black{
+  position: absolute;
+  top: 0;
+  width: 4.4%;
+  height: 62%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--ebony-top) 0%, var(--ebony-bot) 100%);
+  border: 1px solid #090807;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 6px;
+  box-shadow: inset 0 -4px 2px rgba(255,255,255,.08), 0 4px 7px rgba(0,0,0,.55);
+  transition: transform .06s ease, background .08s ease;
+}
+.pkey-black:hover{
+  background: linear-gradient(180deg, #3A352E 0%, #1B1815 100%);
+}
+.pkey-black.pressed, .pkey-black.highlight{
+  background: linear-gradient(180deg, #C8A464 0%, var(--ebony-active) 100%);
+  transform: translateX(-50%) translateY(2px);
+}
+.pkey-black .k-let{
+  font-size: 8.5px;
+  color: #D8CEBE;
+  font-weight: 600;
+}
 
 /* ============================================================
-   SETUP
+   HOME / STUDIO GRID
    ============================================================ */
-.setup-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); margin-top: var(--sp-8); }
-@media (max-width: 760px){ .setup-grid{ grid-template-columns: 1fr; } }
-.setup-block-title{ font-size:12.5px; font-weight:600; color: var(--text-2); margin-bottom: var(--sp-3); text-transform: none; }
-.opt-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap: var(--sp-2); }
-.opt{
-  border:1px solid var(--border-soft); background: var(--surface);
-  border-radius: var(--radius-sm); padding: 13px 14px; cursor:pointer; text-align:left;
-  transition: border-color .15s, background .15s;
+.studio-split{
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+  align-items: stretch;
 }
-.opt:hover{ border-color: var(--border); }
-.opt.selected{ border-color: var(--accent); background: var(--accent-soft); }
-.opt-title{ font-size:13.5px; font-weight:600; }
-.opt-desc{ font-size:11.5px; color: var(--text-2); margin-top:2px; }
-.opt.selected .opt-title{ color: var(--accent-text); }
+@media (max-width: 860px){ .studio-split{ grid-template-columns: 1fr; } }
 
-.setup-footer{
-  display:flex; align-items:center; justify-content:space-between;
-  margin-top: var(--sp-8); padding-top: var(--sp-6); border-top:1px solid var(--border-soft);
-  gap: var(--sp-4); flex-wrap:wrap;
+.live-staff-card{
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
-.setup-summary{ font-size:13px; color: var(--text-2); }
-.setup-summary b{ color: var(--text); font-weight:600; }
+.live-staff-box{
+  width: 240px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.quick-modes{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mode-tile{
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: all .18s var(--ease);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mode-tile:hover{
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+.mode-tile-tag{
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.mode-tile-title{
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 3px;
+  color: var(--text);
+}
+.mode-tile-desc{
+  font-size: 11.5px;
+  color: var(--text-2);
+  margin-top: 4px;
+}
 
 /* ============================================================
-   QUIZ
+   SETUP OPTIONS & QUIZ STAGE
    ============================================================ */
-.quiz-topbar{ display:flex; align-items:center; justify-content:space-between; }
-.quiz-progress-track{ height:3px; background: var(--border-soft); border-radius:3px; margin-top: var(--sp-4); overflow:hidden; }
-.quiz-progress-fill{ height:100%; background: var(--accent); transition: width .3s var(--ease); }
-.quiz-meta{ font-size:13px; color: var(--text-2); }
-.quiz-meta b{ color: var(--text); font-weight:600; }
-.quiz-timer{ font-variant-numeric: tabular-nums; font-weight:700; font-size:14px; }
-.quiz-timer.low{ color: var(--error); }
+.setup-cols{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+@media (max-width: 760px){ .setup-cols{ grid-template-columns: 1fr; } }
+.opt-group-label{
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.opt-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.opt-grid-3{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.opt-card{
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  transition: all .15s;
+}
+.opt-card:hover{ border-color: var(--border); }
+.opt-card.selected{
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.opt-card .o-title{ font-size: 13px; font-weight: 600; }
+.opt-card.selected .o-title{ color: var(--accent-text); }
+.opt-card .o-desc{ font-size: 11px; color: var(--text-2); margin-top: 2px; }
 
-.staff-stage{
-  margin-top: var(--sp-10);
+/* Quiz & Ear Training Stage */
+.quiz-stage-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+@media (max-width: 840px){ .quiz-stage-grid{ grid-template-columns: 1fr; } }
+
+.notation-panel{
   background: var(--surface);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
-  padding: var(--sp-10) var(--sp-6) var(--sp-6);
-  display:flex; flex-direction:column; align-items:center;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 210px;
 }
-.staff-holder{ width:100%; max-width: 520px; display:flex; justify-content:center; min-height:180px; }
-.staff-holder svg{ width:100%; height:auto; }
-.staff-question{ margin-top: var(--sp-5); font-size:14px; color: var(--text-2); font-weight:500; }
+.staff-holder{
+  width: 100%;
+  max-width: 380px;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.staff-holder svg{ width: 100%; height: auto; }
 
+/* Acoustic Visualizer for Ear Training */
+.ear-orb-wrap{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.ear-orb{
+  width: 92px; height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--accent-strong), var(--accent));
+  color: var(--btn-ink);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 8px var(--accent-soft), 0 10px 26px rgba(0,0,0,.35);
+  transition: transform .18s var(--ease), box-shadow .25s var(--ease);
+}
+.ear-orb:hover{ transform: scale(1.05); }
+.ear-orb.playing{
+  animation: pulseWave .9s ease-out infinite;
+}
+@keyframes pulseWave{
+  0%{ box-shadow: 0 0 0 0 rgba(200,164,100,.45), 0 10px 26px rgba(0,0,0,.35); }
+  100%{ box-shadow: 0 0 0 24px rgba(200,164,100,0), 0 10px 26px rgba(0,0,0,.35); }
+}
+.ear-orb svg{ width: 34px; height: 34px; }
+.ear-actions{ display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+.answer-panel{
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
 .answer-grid{
-  margin-top: var(--sp-8);
-  display:grid; grid-template-columns: repeat(7,1fr); gap: var(--sp-2);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
-@media (max-width: 700px){ .answer-grid{ grid-template-columns: repeat(4,1fr); } }
-.answer-btn{
-  border:1px solid var(--border-soft); background: var(--surface);
-  border-radius: var(--radius-sm); padding: 16px 6px; cursor:pointer;
-  font-size: 14.5px; font-weight:650; color: var(--text); text-align:center;
-  transition: border-color .12s, background .12s, color .12s, transform .05s;
+.answer-grid.cols-7{
+  grid-template-columns: repeat(7, 1fr);
 }
-.answer-btn:hover{ border-color: var(--accent); }
-.answer-btn:active{ transform: translateY(1px); }
-.answer-btn.correct{ background: var(--success-soft); border-color: var(--success); color: var(--success); }
-.answer-btn.incorrect{ background: var(--error-soft); border-color: var(--error); color: var(--error); }
-.answer-btn.dim{ opacity:.45; }
-.answer-btn[disabled]{ cursor:default; }
-
-.feedback-line{
-  margin-top: var(--sp-5); height:20px; text-align:center;
-  font-size: 13.5px; font-weight:600;
+@media (max-width: 640px){
+  .answer-grid.cols-7{ grid-template-columns: repeat(4, 1fr); }
 }
-.feedback-line.correct{ color: var(--success); }
-.feedback-line.incorrect{ color: var(--error); }
-
-.quiz-footer-stats{
-  margin-top: var(--sp-8); display:grid; grid-template-columns: repeat(4,1fr);
-  border-top: 1px solid var(--border-soft); padding-top: var(--sp-5);
+.ans-btn{
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 12px 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: all .13s var(--ease);
 }
-.qfs-item{ text-align:center; }
-.qfs-val{ font-size:19px; font-weight:650; }
-.qfs-lab{ font-size:11px; color: var(--text-2); margin-top:3px; }
-.lives-row{ display:flex; gap:6px; justify-content:center; margin-top:var(--sp-4); }
-.life-dot{ width:8px; height:8px; border-radius:50%; background: var(--accent); }
-.life-dot.spent{ background: var(--border); }
+.ans-btn:hover{ border-color: var(--accent); transform: translateY(-1px); }
+.ans-btn .a-main{ font-size: 14px; font-weight: 700; display: block; }
+.ans-btn .a-sub{ font-size: 10.5px; color: var(--text-2); display: block; margin-top: 2px; }
+.ans-btn.correct{ background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.ans-btn.incorrect{ background: var(--error-soft); border-color: var(--error); color: var(--error); }
+.ans-btn.dim{ opacity: .4; }
 
-/* ============================================================
-   RESULTS
-   ============================================================ */
-.results-hero{ text-align:center; padding: var(--sp-10) 0 var(--sp-6); }
-.results-big{ font-size: 48px; font-weight: 700; letter-spacing:-.02em; margin-top:var(--sp-2); }
-.results-tag{ display:inline-block; margin-top: var(--sp-3); padding: 5px 12px; border-radius:999px; font-size:12px; font-weight:600; }
-.results-tag.win{ background: var(--success-soft); color: var(--success); }
-.results-tag.mid{ background: var(--accent-soft); color: var(--accent-text); }
-.mistakes-list{ display:flex; flex-direction:column; gap:1px; border:1px solid var(--border-soft); border-radius: var(--radius-md); overflow:hidden; }
-.mistake-row{ display:flex; justify-content:space-between; padding: 12px 16px; background: var(--surface); font-size:13.5px; }
-.mistake-row + .mistake-row{ border-top:1px solid var(--border-soft); }
-.mistake-row .wrong{ color: var(--error); }
-.mistake-row .right{ color: var(--success); font-weight:600; }
+.feedback-banner{
+  min-height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+.feedback-banner.correct{ background: var(--success-soft); color: var(--success); }
+.feedback-banner.incorrect{ background: var(--error-soft); color: var(--error); }
 
-/* ============================================================
-   STATISTICS
-   ============================================================ */
-.note-bar-row{ display:flex; align-items:center; gap: var(--sp-3); padding: 9px 0; }
-.note-bar-letter{ width:26px; font-size:13px; font-weight:650; color: var(--text-2); }
-.note-bar-track{ flex:1; height:7px; background: var(--surface-2); border-radius:4px; overflow:hidden; }
-.note-bar-fill{ height:100%; background: var(--accent); border-radius:4px; transition: width .4s var(--ease); }
-.note-bar-pct{ width:42px; text-align:right; font-size:12.5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
-
-.clef-split{ display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
-@media (max-width:700px){ .clef-split{ grid-template-columns: 1fr; } }
-
-.session-table{ width:100%; border-collapse:collapse; font-size:13px; }
-.session-table th{ text-align:left; color: var(--text-2); font-weight:500; font-size:11.5px; padding: 8px 10px; border-bottom:1px solid var(--border-soft); }
-.session-table td{ padding: 10px 10px; border-bottom:1px solid var(--border-soft); color: var(--text); }
-.session-table tr:last-child td{ border-bottom:none; }
-.acc-tag{ font-weight:600; }
-.tablewrap{ overflow-x:auto; border:1px solid var(--border-soft); border-radius: var(--radius-md); }
-.tablewrap .session-table th, .tablewrap .session-table td{ border-color: var(--border-soft); }
-.tablewrap{ background: var(--surface); }
+.progress-line{
+  height: 3px;
+  background: var(--border-soft);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-fill{
+  height: 100%;
+  background: var(--accent);
+  transition: width .28s var(--ease);
+}
 
 /* ============================================================
-   ACHIEVEMENTS
+   THEORY & CHORD EXPLORER
    ============================================================ */
-.ach-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: var(--sp-4); }
-@media (max-width: 900px){ .ach-grid{ grid-template-columns: repeat(2,1fr); } }
-@media (max-width: 560px){ .ach-grid{ grid-template-columns: 1fr; } }
-.ach-card{
-  border:1px solid var(--border-soft); background: var(--surface); border-radius: var(--radius-md);
-  padding: var(--sp-5); display:flex; gap: var(--sp-4); align-items:flex-start;
+.note-cards-7{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
 }
-.ach-card.locked{ opacity:.5; }
-.ach-badge{
-  width:38px; height:38px; border-radius:10px; flex:none;
-  display:flex; align-items:center; justify-content:center;
-  font-weight:700; font-size:14px;
-  background: var(--surface-2); color: var(--text-2); border:1px solid var(--border-soft);
+@media (max-width: 860px){ .note-cards-7{ grid-template-columns: repeat(4, 1fr); } }
+.note-card-interactive{
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 8px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .15s;
 }
-.ach-card:not(.locked) .ach-badge{ background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
-.ach-title{ font-size:13.5px; font-weight:650; }
-.ach-desc{ font-size:12.5px; color: var(--text-2); margin-top:3px; }
-.ach-date{ font-size:11px; color: var(--text-3); margin-top:6px; }
+.note-card-interactive:hover, .note-card-interactive.active{
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.chord-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+@media (max-width: 780px){ .chord-grid{ grid-template-columns: repeat(2, 1fr); } }
+.chord-btn{
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  transition: all .15s;
+}
+.chord-btn:hover, .chord-btn.active{
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.chord-btn strong{ font-size: 13.5px; display: block; color: var(--accent-text); }
+.chord-btn span{ font-size: 11px; color: var(--text-2); }
 
 /* ============================================================
-   PRACTICE
+   STATS, ACHIEVEMENTS & PRACTICE SHEET
    ============================================================ */
-.practice-controls{
-  display:flex; gap: var(--sp-6); flex-wrap:wrap; align-items:flex-end;
-  background: var(--surface); border:1px solid var(--border-soft); border-radius: var(--radius-md);
-  padding: var(--sp-5);
-}
-.field{ display:flex; flex-direction:column; gap:6px; }
-.field label{ font-size:11.5px; font-weight:600; color: var(--text-2); }
-.field select{
-  background: var(--surface-2); color: var(--text); border:1px solid var(--border);
-  border-radius: var(--radius-sm); padding: 9px 12px; font-size:13.5px; min-width:150px;
-}
-.sheet{
-  margin-top: var(--sp-8); background: var(--surface); border:1px solid var(--border-soft);
-  border-radius: var(--radius-lg); padding: var(--sp-8);
-}
-.sheet-head{ display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--border-soft); padding-bottom: var(--sp-5); margin-bottom: var(--sp-6); }
-.sheet-title{ font-size:18px; font-weight:650; }
-.sheet-meta{ font-size:12px; color: var(--text-2); margin-top:4px; }
-.sheet-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6) var(--sp-8); }
-@media (max-width:700px){ .sheet-grid{ grid-template-columns:1fr; } }
-.sheet-item{ border:1px solid var(--border-soft); border-radius: var(--radius-sm); padding: var(--sp-4); }
-.sheet-num{ font-size:11px; color: var(--text-2); font-weight:600; margin-bottom:4px; }
-.sheet-staff svg{ width:100%; height:auto; }
-.answer-key{ margin-top: var(--sp-8); border-top:1px dashed var(--border); padding-top: var(--sp-6); }
-.answer-key-grid{ display:grid; grid-template-columns: repeat(5,1fr); gap: 8px; font-size:12.5px; }
-@media (max-width:640px){ .answer-key-grid{ grid-template-columns: repeat(3,1fr); } }
-.answer-key-item{ color: var(--text-2); }
-.answer-key-item b{ color: var(--text); }
+.bar-row{ display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.bar-lbl{ width: 42px; font-size: 12px; font-weight: 700; color: var(--text-2); }
+.bar-track{ flex: 1; height: 7px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bar-fill{ height: 100%; background: var(--accent); border-radius: 4px; transition: width .35s var(--ease); }
+.bar-pct{ width: 42px; text-align: right; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 
-/* print */
+.ach-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 800px){ .ach-grid{ grid-template-columns: repeat(2, 1fr); } }
+.ach-item{
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 9px;
+  padding: 12px;
+  display: flex; gap: 11px; align-items: flex-start;
+}
+.ach-item.locked{ opacity: .45; }
+.ach-icon{
+  width: 34px; height: 34px; border-radius: 8px; flex: none;
+  background: var(--accent-soft); color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-weight: 700; font-size: 15px;
+}
+
+.sheet-page-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 680px){ .sheet-page-grid{ grid-template-columns: 1fr; } }
+.sheet-cell{
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+/* Toast */
+.toast-host{ position: fixed; top: 70px; right: 20px; z-index: 90; display: flex; flex-direction: column; gap: 8px; }
+.toast{
+  background: var(--surface-3);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  box-shadow: var(--shadow-card);
+  animation: pageTurn .2s var(--ease);
+}
+
+/* Print Layout (Full Printable Worksheet) */
+#printSheetArea{ display: none; }
 @media print{
-  .topnav, .bottomnav, .practice-controls, .no-print, .toast-host{ display:none !important; }
-  body{ background:#fff; color:#000; padding:0; }
-  .page{ padding:0; animation:none; }
-  .sheet{ border:none; padding:0; box-shadow:none; }
-  .sheet-item{ break-inside: avoid; border-color:#ccc; }
-  @page{ size: A4; margin: 16mm; }
+  html, body{ height: auto !important; overflow: visible !important; background: #fff !important; color: #000 !important; }
+  .topnav, .bottomnav, .stage-wrap, .toast-host{ display: none !important; }
+  #printSheetArea{ display: block !important; padding: 10mm; }
+  .print-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .print-cell{ border: 1px solid #ccc; border-radius: 6px; padding: 8px; break-inside: avoid; }
+  @page{ size: A4; margin: 12mm; }
 }
-
-
-/* ============================================================
-   MUSIC THEORY
-   ============================================================ */
-.theory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-4);margin-top:28px}
-@media(max-width:760px){.theory-grid{grid-template-columns:1fr}}
-.theory-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius-md);padding:var(--sp-5)}
-.theory-card h3{font-size:15px;font-weight:650;margin-bottom:6px}
-.theory-card p{font-size:13px;color:var(--text-2)}
-.theory-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:650;color:var(--accent-text);background:var(--accent-soft);padding:5px 9px;border-radius:999px;margin-bottom:10px}
-.theory-staff{margin-top:16px;min-height:145px;display:flex;justify-content:center;align-items:center;border:1px solid var(--border-soft);border-radius:10px;background:var(--surface-2);padding:10px}
-.theory-staff svg{width:100%;height:auto}
-.theory-list{margin:14px 0 0;padding:0;display:grid;gap:9px}
-.theory-row{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--border-soft)}
-.theory-row:first-child{border-top:none;padding-top:0}
-.theory-term{font-size:12.5px;font-weight:650}
-.theory-desc{font-size:12.5px;color:var(--text-2)}
-.theory-lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);margin-top:16px}
-@media(max-width:900px){.theory-lesson-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.theory-lesson-grid{grid-template-columns:1fr}}
-.theory-chip{border:1px solid var(--border-soft);background:var(--surface);border-radius:10px;padding:14px}
-.theory-chip strong{display:block;font-size:13px;margin-bottom:4px}
-.theory-chip span{font-size:12px;color:var(--text-2)}
-.theory-note-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.theory-note-pill{padding:7px 10px;border:1px solid var(--border-soft);border-radius:8px;background:var(--surface-2);font-size:12px}
-
-
-/* detailed note map */
-.note-map-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.note-map-tab{border:1px solid var(--border-soft);background:var(--surface-2);color:var(--text-2);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:650}
-.note-map-tab.active{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent)}
-.note-map{margin-top:16px;border:1px solid var(--border-soft);border-radius:12px;background:var(--surface-2);padding:14px}
-.note-map-title{font-size:13px;font-weight:650;margin-bottom:4px}
-.note-map-sub{font-size:12px;color:var(--text-2);margin-bottom:12px}
-.note-map-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-@media(max-width:980px){.note-map-grid{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:560px){.note-map-grid{grid-template-columns:repeat(2,1fr)}}
-.note-map-item{border:1px solid var(--border-soft);border-radius:9px;background:var(--surface);padding:8px 5px 7px;text-align:center;min-width:0}
-.note-map-staff{min-height:128px;display:flex;align-items:center;justify-content:center}
-.note-map-staff svg{width:100%;height:auto}
-.note-map-letter{font-size:14px;font-weight:700}
-.note-map-solfege{font-size:11.5px;color:var(--accent-text);margin-top:2px}
-.note-map-position{font-size:10.5px;color:var(--text-2);margin-top:4px;line-height:1.35}
-.note-map-tip{margin-top:12px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:12px;color:var(--text-2)}
-.theory-section-wide{margin-top:24px}
-.theory-mini-table{width:100%;border-collapse:collapse;font-size:12.5px}
-.theory-mini-table th,.theory-mini-table td{padding:10px;border-bottom:1px solid var(--border-soft);text-align:left;vertical-align:top}
-.theory-mini-table th{color:var(--text-2);font-size:11.5px;font-weight:600}
-.theory-mini-table tr:last-child td{border-bottom:none}
-
-/* settings modal */
-.modal-overlay{
-  position:fixed; inset:0; background: rgba(0,0,0,.5); z-index:80;
-  display:flex; align-items:center; justify-content:center; padding: var(--sp-4);
-}
-.modal{
-  background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-lg);
-  width: 100%; max-width: 380px; padding: var(--sp-6); box-shadow: var(--shadow-md);
-}
-.modal h3{ font-size:16px; font-weight:650; margin-bottom: var(--sp-4); }
-.modal-row{ display:flex; justify-content:space-between; align-items:center; padding: 11px 0; border-bottom: 1px solid var(--border-soft); }
-.modal-row:last-of-type{ border-bottom:none; }
-.modal-row-label{ font-size:13.5px; }
-.modal-row-sub{ font-size:11.5px; color: var(--text-2); margin-top:2px; }
-.switch{ width:38px; height:22px; border-radius:999px; background: var(--surface-3); border:1px solid var(--border); position:relative; cursor:pointer; flex:none; }
-.switch.on{ background: var(--accent); border-color: transparent; }
-.switch .knob{ position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; transition: left .15s var(--ease); }
-.switch.on .knob{ left:18px; }
-.modal-actions{ margin-top: var(--sp-5); display:flex; gap: var(--sp-2); }
-
-/* keyboard reference */
-.piano-mini{ display:flex; margin-top: var(--sp-6); justify-content:center; }
 </style>
 </head>
 <body>
 
-<nav class="topnav no-print">
-  <div class="container topnav-inner">
-    <div class="brand">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 4v16M4 4h13a3 3 0 0 1 0 6H4M4 14h9a3 3 0 0 1 0 6H4"/></svg></span>
-      <span>Piano Note Trainer</span>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand" id="brandHome">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <path d="M8 4v10M12 4v10M16 4v10M7 14h2M11 14h2M15 14h2"/>
+        </svg>
+      </span>
+      <div>
+        <div class="brand-title">Atelier Piano</div>
+        <div class="brand-sub">Sight · Ear · Harmony</div>
+      </div>
     </div>
+
     <div class="navlinks" id="navlinks"></div>
+
     <div class="navright">
-      <button class="iconbtn" id="btnTheme" title="Toggle theme" aria-label="Toggle theme"></button>
-      <button class="iconbtn" id="btnSound" title="Toggle sound" aria-label="Toggle sound"></button>
-      <div class="levelchip" id="levelChip" title="Level progress">
+      <button class="iconbtn" id="btnTheme" title="Đổi giao diện Ebony / Ivory" aria-label="Đổi giao diện"></button>
+      <button class="iconbtn" id="btnSound" title="Bật / Tắt âm thanh Piano" aria-label="Âm thanh"></button>
+      <div class="levelchip" id="levelChip" title="Xem hồ sơ & thành tựu">
         <span class="dot" id="levelDot">1</span>
         <span class="lv-text" id="levelText">0 XP</span>
       </div>
@@ -525,9 +943,10 @@ a{ color:inherit; }
   </div>
 </nav>
 
-<main class="container" id="app"></main>
+<main class="stage-wrap" id="app"></main>
+<div id="printSheetArea"></div>
 
-<nav class="bottomnav no-print">
+<nav class="bottomnav">
   <div class="bottomnav-inner" id="bottomlinks"></div>
 </nav>
 
@@ -538,59 +957,247 @@ a{ color:inherit; }
 "use strict";
 
 /* ============================================================
-   DATA MODEL
+   MUSIC & CHORD DATA MODEL
    ============================================================ */
 var LETTERS = ["C","D","E","F","G","A","B"];
 var SOLFEGE = { C:"ĐÔ", D:"RÊ", E:"MI", F:"FA", G:"SOL", A:"LA", B:"SI" };
+var SEMI_MAP = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
+var CHROMATIC_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+var CHROMATIC_VI = {
+  "C":"Đô (C)", "C#":"Đô♯ (C#)", "D":"Rê (D)", "D#":"Rê♯ (D#)",
+  "E":"Mi (E)", "F":"Fa (F)", "F#":"Fa♯ (F#)", "G":"Sol (G)",
+  "G#":"Sol♯ (G#)", "A":"La (A)", "A#":"La♯ (A#)", "B":"Si (B)"
+};
 
 var RANGES = {
   treble: {
-    easy:   { from:{l:"C",o:4}, to:{l:"D",o:5} },
+    easy:   { from:{l:"C",o:4}, to:{l:"C",o:5} },
     normal: { from:{l:"B",o:3}, to:{l:"G",o:5} },
     hard:   { from:{l:"A",o:3}, to:{l:"A",o:5} },
     expert: { from:{l:"F",o:3}, to:{l:"C",o:6} }
   },
   bass: {
-    easy:   { from:{l:"C",o:3}, to:{l:"D",o:4} },
+    easy:   { from:{l:"C",o:3}, to:{l:"C",o:4} },
     normal: { from:{l:"A",o:2}, to:{l:"D",o:4} },
     hard:   { from:{l:"F",o:2}, to:{l:"F",o:4} },
     expert: { from:{l:"C",o:2}, to:{l:"A",o:4} }
   }
 };
 
+/* Classical Chords Library for Ear Training & Theory */
+var CHORD_QUALITIES = [
+  { id:"maj",  name:"Trưởng (Major)",     short:"Major", intervals:[0,4,7],    mood:"Sáng, vững chãi, trang nhã" },
+  { id:"min",  name:"Thứ (Minor)",        short:"Minor", intervals:[0,3,7],    mood:"Trầm lắng, sâu sắc, hoài niệm" },
+  { id:"dim",  name:"Giảm (Diminished)",  short:"Dim",   intervals:[0,3,6],    mood:"Căng thẳng, kịch tính, cần giải quyết" },
+  { id:"aug",  name:"Tăng (Augmented)",   short:"Aug",   intervals:[0,4,8],    mood:"Lơ lửng, huyền ảo, mở rộng" },
+  { id:"maj7", name:"Bảy Trưởng (Maj7)",  short:"Maj7",  intervals:[0,4,7,11], mood:"Sang trọng, lãng mạn, cổ điển & jazz" },
+  { id:"dom7", name:"Bảy Át (Dom7)",      short:"7",     intervals:[0,4,7,10], mood:"Hút mạnh về chủ âm, giàu động lực" },
+  { id:"min7", name:"Bảy Thứ (Min7)",     short:"m7",    intervals:[0,3,7,10], mood:"Mềm mại, ấm áp, tinh tế" },
+  { id:"sus4", name:"Treo Bốn (Sus4)",    short:"Sus4",  intervals:[0,5,7],    mood:"Ngân vang, chờ đợi mở ra bậc 3" }
+];
+
+var NAMED_CHORDS = [
+  { id:"C",    label:"C Major",  vi:"Đô Trưởng",  root:60, quality:"maj",  keys:["c/4","e/4","g/4"] },
+  { id:"Dm",   label:"D Minor",  vi:"Rê Thứ",     root:62, quality:"min",  keys:["d/4","f/4","a/4"] },
+  { id:"Em",   label:"E Minor",  vi:"Mi Thứ",     root:64, quality:"min",  keys:["e/4","g/4","b/4"] },
+  { id:"F",    label:"F Major",  vi:"Fa Trưởng",  root:65, quality:"maj",  keys:["f/4","a/4","c/5"] },
+  { id:"G",    label:"G Major",  vi:"Sol Trưởng", root:67, quality:"maj",  keys:["g/4","b/4","d/5"] },
+  { id:"Am",   label:"A Minor",  vi:"La Thứ",     root:69, quality:"min",  keys:["a/4","c/5","e/5"] },
+  { id:"Bdim", label:"B Dim",    vi:"Si Giảm",    root:71, quality:"dim",  keys:["b/3","d/4","f/4"] },
+  { id:"G7",   label:"G7",       vi:"Sol Bảy Át", root:67, quality:"dom7", keys:["g/3","b/3","d/4","f/4"] },
+  { id:"Cmaj7",label:"Cmaj7",    vi:"Đô Maj7",    root:60, quality:"maj7", keys:["c/4","e/4","g/4","b/4"] },
+  { id:"Am7",  label:"Am7",      vi:"La Thứ 7",   root:57, quality:"min7", keys:["a/3","c/4","e/4","g/4"] }
+];
+
 var DIFFICULTIES = [
-  { id:"easy",   name:"Easy",   desc:"Notes near the staff" },
-  { id:"normal", name:"Normal", desc:"Full staff range" },
-  { id:"hard",   name:"Hard",   desc:"Wider range, some ledger lines" },
-  { id:"expert", name:"Expert", desc:"Extended range, more ledger lines" }
+  { id:"easy",   name:"Khởi đầu", desc:"Quãng gần trung tâm" },
+  { id:"normal", name:"Tiêu chuẩn", desc:"Trọn khuông nhạc" },
+  { id:"hard",   name:"Nâng cao", desc:"Mở rộng dòng phụ" },
+  { id:"expert", name:"Thính phòng", desc:"Toàn dải biểu diễn" }
 ];
 var CLEFS = [
-  { id:"treble", name:"Treble Clef", desc:"G clef" },
-  { id:"bass",   name:"Bass Clef",   desc:"F clef" },
-  { id:"both",   name:"Both Clefs",  desc:"Alternating" }
+  { id:"treble", name:"Khóa Sol", desc:"Tay phải · Treble" },
+  { id:"bass",   name:"Khóa Fa",  desc:"Tay trái · Bass" },
+  { id:"both",   name:"Cả hai khóa", desc:"Luân phiên Sol & Fa" }
 ];
 var MODES = [
-  { id:"classic", name:"Classic",    desc:"Fixed question count" },
-  { id:"speed",   name:"Speed Run",  desc:"60 second countdown" },
-  { id:"perfect", name:"Perfect Run",desc:"One mistake ends it" }
+  { id:"classic", name:"Cổ điển",   desc:"Đủ số câu đã chọn" },
+  { id:"speed",   name:"Tốc độ 60s", desc:"Đua điểm trong 60 giây" },
+  { id:"perfect", name:"Hoàn hảo",  desc:"Sai 1 câu dừng phiên" }
 ];
-var QCOUNTS = [10,20,30,50];
+
+var EAR_TYPES = [
+  { id:"note",         name:"Đoán Nốt Đơn",       desc:"Nghe cao độ đoán Đô–Si" },
+  { id:"chord_name",   name:"Đoán Hợp Âm",        desc:"Nghe & nhận diện C, Dm, G7..." },
+  { id:"chord_quality",name:"Màu Sắc Hợp Âm",     desc:"Phân biệt Trưởng, Thứ, Dim, Maj7..." }
+];
 
 var ACHIEVEMENTS_DEF = [
-  { id:"first_note",  title:"First Note",       desc:"Answer your first note correctly.", code:"FN" },
-  { id:"ten_correct",  title:"Ten Correct",      desc:"Reach 10 correct answers in total.", code:"10" },
-  { id:"century",      title:"Century",          desc:"Reach 100 correct answers in total.", code:"100" },
-  { id:"five_hundred",  title:"Five Hundred",    desc:"Answer 500 questions in total.", code:"500" },
-  { id:"treble_initiate", title:"Treble Initiate", desc:"Complete a Treble Clef session.", code:"TR" },
-  { id:"bass_initiate", title:"Bass Initiate",   desc:"Complete a Bass Clef session.", code:"BS" },
-  { id:"clef_master",  title:"Clef Master",      desc:"Complete sessions in both clefs.", code:"CM" },
-  { id:"perfect_session", title:"Perfect Session", desc:"Finish a session with no mistakes.", code:"PS" },
-  { id:"speed_reader", title:"Speed Reader",     desc:"Answer correctly in under 1.5s, ten times.", code:"SR" },
-  { id:"daily_discipline", title:"Daily Discipline", desc:"Complete your daily goal of 20 questions.", code:"DD" }
+  { id:"first_note",      title:"Phím Đàn Đầu Tiên",  desc:"Trả lời đúng câu hỏi đầu tiên.", code:"I" },
+  { id:"ten_correct",     title:"Mười Nốt Chuẩn Xác", desc:"Đạt tổng cộng 10 câu trả lời đúng.", code:"X" },
+  { id:"century",         title:"Bách Phát Bách Trúng",desc:"Đạt 100 câu trả lời đúng tích lũy.", code:"C" },
+  { id:"treble_initiate", title:"Khóa Sol Nhập Môn",  desc:"Hoàn thành 1 phiên luyện Khóa Sol.", code:"𝄞" },
+  { id:"bass_initiate",   title:"Khóa Fa Trầm Ấm",    desc:"Hoàn thành 1 phiên luyện Khóa Fa.", code:"𝄢" },
+  { id:"ear_awakened",    title:"Đôi Tai Thức Tỉnh",  desc:"Hoàn thành phiên Luyện Tai đầu tiên.", code:"♫" },
+  { id:"harmony_scholar", title:"Thính Giác Hòa Âm",  desc:"Đoán đúng 15 hợp âm bằng tai nghe.", code:"Ⅶ" },
+  { id:"perfect_session", title:"Độc Tấu Hoàn Hảo",   desc:"Hoàn thành phiên từ 10 câu không sai câu nào.", code:"★" },
+  { id:"speed_reader",    title:"Phản Xạ Thính Phòng",desc:"Trả lời đúng dưới 1.5 giây đủ 10 lần.", code:"⚡" }
 ];
 
 /* ============================================================
-   STORAGE
+   GRAND PIANO WEB AUDIO SYNTHESIZER
+   Warm multi-harmonic acoustic piano + Concert Hall impulse
+   ============================================================ */
+var audioCtx = null;
+var masterGain = null;
+var reverbNode = null;
+var pianoWave = null;
+
+function midiFromLetterOct(letter, octave, semiOffset){
+  return (octave + 1) * 12 + SEMI_MAP[letter] + (semiOffset || 0);
+}
+function midiToFreq(midi){
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+function midiToLabel(midi){
+  var name = CHROMATIC_NAMES[((midi % 12) + 12) % 12];
+  var oct = Math.floor(midi / 12) - 1;
+  return name + oct;
+}
+function midiToVexKey(midi){
+  var map = ["c","c#","d","d#","e","f","f#","g","g#","a","a#","b"];
+  var n = map[((midi % 12) + 12) % 12];
+  var oct = Math.floor(midi / 12) - 1;
+  return n + "/" + oct;
+}
+
+function ensureAudio(){
+  if(!settings.sound) return null;
+  if(!audioCtx){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      var comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.004;
+      comp.release.value = 0.22;
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.82;
+
+      /* Subtle classical room impulse reverb */
+      var rate = audioCtx.sampleRate;
+      var len = Math.floor(rate * 1.45);
+      var impulse = audioCtx.createBuffer(2, len, rate);
+      for(var ch = 0; ch < 2; ch++){
+        var buf = impulse.getChannelData(ch);
+        for(var i = 0; i < len; i++){
+          buf[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+        }
+      }
+      reverbNode = audioCtx.createConvolver();
+      reverbNode.buffer = impulse;
+      var wet = audioCtx.createGain();
+      wet.gain.value = 0.17;
+      var dry = audioCtx.createGain();
+      dry.gain.value = 0.88;
+
+      masterGain.connect(dry);
+      dry.connect(comp);
+      masterGain.connect(reverbNode);
+      reverbNode.connect(wet);
+      wet.connect(comp);
+      comp.connect(audioCtx.destination);
+
+      var real = new Float32Array([0, 1.0, 0.44, 0.21, 0.11, 0.055, 0.025, 0.012]);
+      var imag = new Float32Array(real.length);
+      pianoWave = audioCtx.createPeriodicWave(real, imag);
+    }catch(e){
+      return null;
+    }
+  }
+  if(audioCtx && audioCtx.state === "suspended"){
+    audioCtx.resume().catch(function(){});
+  }
+  return audioCtx;
+}
+
+function playPianoMidi(midi, delaySec, durationSec, velocity){
+  var ctx = ensureAudio();
+  if(!ctx || !masterGain) return;
+  var t0 = ctx.currentTime + (delaySec || 0);
+  var dur = durationSec || 1.45;
+  var vel = velocity || 0.26;
+  var freq = midiToFreq(midi);
+
+  var voiceGain = ctx.createGain();
+  var filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(Math.min(9000, freq * 7.2), t0);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(380, freq * 1.9), t0 + dur * 0.78);
+  filter.Q.value = 0.7;
+
+  /* Primary rich string oscillator */
+  var osc1 = ctx.createOscillator();
+  if(pianoWave) osc1.setPeriodicWave(pianoWave);
+  else osc1.type = "triangle";
+  osc1.frequency.setValueAtTime(freq, t0);
+
+  /* Unison warm string detuned slightly */
+  var osc2 = ctx.createOscillator();
+  osc2.type = "sine";
+  osc2.frequency.setValueAtTime(freq * 1.0011, t0);
+  var osc2Gain = ctx.createGain();
+  osc2Gain.gain.value = 0.36;
+
+  /* Soft felt-hammer transient */
+  var hammerOsc = ctx.createOscillator();
+  hammerOsc.type = "triangle";
+  hammerOsc.frequency.setValueAtTime(freq * 4, t0);
+  var hammerGain = ctx.createGain();
+  hammerGain.gain.setValueAtTime(vel * 0.18, t0);
+  hammerGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.032);
+
+  /* Piano envelope */
+  voiceGain.gain.setValueAtTime(0.0001, t0);
+  voiceGain.gain.linearRampToValueAtTime(vel, t0 + 0.008);
+  voiceGain.gain.exponentialRampToValueAtTime(vel * 0.52, t0 + 0.18);
+  voiceGain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+  osc1.connect(filter);
+  osc2.connect(osc2Gain);
+  osc2Gain.connect(filter);
+  hammerOsc.connect(hammerGain);
+  hammerGain.connect(filter);
+
+  filter.connect(voiceGain);
+  voiceGain.connect(masterGain);
+
+  osc1.start(t0); osc2.start(t0); hammerOsc.start(t0);
+  var stopAt = t0 + dur + 0.04;
+  osc1.stop(stopAt); osc2.stop(stopAt); hammerOsc.stop(t0 + 0.045);
+}
+
+function playChordMidis(midis, arpeggio){
+  midis.forEach(function(m, idx){
+    var delay = arpeggio ? idx * 0.16 : idx * 0.012;
+    playPianoMidi(m, delay, arpeggio ? 1.55 : 1.75, 0.21);
+  });
+}
+
+function sfxSuccessChime(){
+  playPianoMidi(72, 0, 0.45, 0.14);
+  playPianoMidi(76, 0.07, 0.65, 0.15);
+}
+function sfxErrorTone(){
+  playPianoMidi(49, 0, 0.45, 0.15);
+  playPianoMidi(48, 0.05, 0.5, 0.14);
+}
+
+/* ============================================================
+   PERSISTENT STORAGE (Real localStorage)
    ============================================================ */
 var DEFAULT_PROFILE = {
   xp: 0,
@@ -601,48 +1208,41 @@ var DEFAULT_PROFILE = {
   totalWrong: 0,
   sumResponseMs: 0,
   fastestMs: null,
-  slowestMs: null,
   speedyCorrectCount: 0,
   trebleSessions: 0,
   bassSessions: 0,
+  earSessions: 0,
+  chordCorrect: 0,
   trebleCorrect: 0, trebleTotal: 0,
   bassCorrect: 0, bassTotal: 0,
-  noteStats: {}, // letter -> {correct,total}
+  earCorrect: 0, earTotal: 0,
+  noteStats: {},
   dailyDate: "",
   dailyCount: 0,
-  achievements: {}, // id -> unlockDateISO
-  sessions: [] // recent sessions, capped
+  achievements: {},
+  sessions: []
 };
 var DEFAULT_SETTINGS = { theme: "dark", sound: true };
 
-var memoryFallback = {};
-function storageGet(key, fallback){
-  return new Promise(function(resolve){
-    if(!window.storage || !window.storage.get){ resolve(memoryFallback[key] !== undefined ? memoryFallback[key] : fallback); return; }
-    window.storage.get(key, false).then(function(res){
-      if(res && res.value){
-        try{ resolve(JSON.parse(res.value)); }catch(e){ resolve(fallback); }
-      } else resolve(fallback);
-    }).catch(function(){ resolve(memoryFallback[key] !== undefined ? memoryFallback[key] : fallback); });
-  });
-}
-function storageSet(key, value){
-  memoryFallback[key] = value;
-  if(!window.storage || !window.storage.set) return Promise.resolve(null);
-  return window.storage.set(key, JSON.stringify(value), false).catch(function(){ return null; });
-}
-
-/* ============================================================
-   STATE
-   ============================================================ */
 var profile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
 var settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
 
-var state = {
-  route: "home",
-  setup: { clef:"treble", difficulty:"normal", mode:"classic", count:20 },
-  quiz: null
-};
+function loadAll(){
+  try{
+    var p = localStorage.getItem("atelier_piano_profile_v2");
+    var s = localStorage.getItem("atelier_piano_settings_v2");
+    if(p) profile = Object.assign(JSON.parse(JSON.stringify(DEFAULT_PROFILE)), JSON.parse(p));
+    if(s) settings = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), JSON.parse(s));
+  }catch(e){}
+  ensureDaily();
+  document.documentElement.setAttribute("data-theme", settings.theme);
+}
+function saveAll(){
+  try{
+    localStorage.setItem("atelier_piano_profile_v2", JSON.stringify(profile));
+    localStorage.setItem("atelier_piano_settings_v2", JSON.stringify(settings));
+  }catch(e){}
+}
 
 function todayISO(){
   var d = new Date();
@@ -654,187 +1254,668 @@ function ensureDaily(){
 }
 
 /* ============================================================
-   NOTE HELPERS
+   APP STATE (PAGINATED ARCHITECTURE)
    ============================================================ */
-function noteIndex(letter, octave){ return octave*7 + LETTERS.indexOf(letter); }
-function rangeToList(range){
-  var out = [];
-  var startIdx = noteIndex(range.from.l, range.from.o);
-  var endIdx = noteIndex(range.to.l, range.to.o);
-  for(var i=startIdx;i<=endIdx;i++){
-    var oct = Math.floor(i/7), letter = LETTERS[i%7];
-    out.push({ letter: letter, octave: oct });
-  }
-  return out;
-}
-function pickNote(clef, difficulty, avoidKey){
-  var effClef = clef === "both" ? (Math.random() < 0.5 ? "treble" : "bass") : clef;
-  var list = rangeToList(RANGES[effClef][difficulty]);
-  var choice; var tries=0;
-  do{
-    choice = list[Math.floor(Math.random()*list.length)];
-    tries++;
-  } while(avoidKey && choice.letter+choice.octave === avoidKey && list.length>1 && tries<12);
-  return { clef: effClef, letter: choice.letter, octave: choice.octave };
-}
+var state = {
+  route: "home",
+  studioLastNote: { clef:"treble", keys:["c/4","e/4","g/4"], label:"Đô Trưởng (C – E – G)" },
+  sightSetup: { clef:"treble", difficulty:"normal", mode:"classic", count:15 },
+  earSetup: { earType:"note", difficulty:"easy", mode:"classic", count:15 },
+  quiz: null,
+  lastResult: null,
+  theoryPage: 0,
+  theoryClef: "treble",
+  selectedChordIdx: 0,
+  practiceCfg: { clef:"treble", difficulty:"normal", count:12, sheet:null, page:0, showAnswers:false },
+  profilePage: 0
+};
 
 /* ============================================================
-   SOUND ENGINE
+   XP, ACHIEVEMENTS & TOAST
    ============================================================ */
-var audioCtx = null;
-function getCtx(){
-  if(!settings.sound) return null;
-  if(!audioCtx){
-    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; }
-  }
-  return audioCtx;
-}
-function beep(freq, durMs, type, delayMs, gainMax){
-  var ctx = getCtx(); if(!ctx) return;
-  var t0 = ctx.currentTime + (delayMs||0)/1000;
-  var osc = ctx.createOscillator();
-  var gain = ctx.createGain();
-  osc.type = type || "sine";
-  osc.frequency.setValueAtTime(freq, t0);
-  gain.gain.setValueAtTime(0, t0);
-  gain.gain.linearRampToValueAtTime(gainMax||0.08, t0+0.01);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + durMs/1000);
-  osc.connect(gain); gain.connect(ctx.destination);
-  osc.start(t0); osc.stop(t0 + durMs/1000 + 0.02);
-}
-function sfxCorrect(){ beep(660,110,"sine",0,0.09); beep(880,140,"sine",70,0.08); }
-function sfxWrong(){ beep(220,180,"sine",0,0.08); }
-function sfxAchievement(){ beep(523,90,"triangle",0,0.07); beep(659,90,"triangle",90,0.07); beep(880,180,"triangle",180,0.08); }
-function sfxComplete(){ beep(440,100,"sine",0,0.07); beep(554,100,"sine",90,0.07); beep(659,220,"sine",180,0.08); }
-
-/* ============================================================
-   LEVEL / XP
-   ============================================================ */
-function levelForXp(xp){
-  var lvl = 1;
-  while(xp >= xpForLevel(lvl+1)) lvl++;
-  return lvl;
-}
-function xpForLevel(lvl){ return 50*(lvl-1)*(lvl-1); }
+function xpForLevel(lvl){ return 50 * (lvl - 1) * (lvl - 1); }
 function xpProgress(xp){
-  var lvl = levelForXp(xp);
-  var cur = xpForLevel(lvl), next = xpForLevel(lvl+1);
-  var pct = next>cur ? Math.round(((xp-cur)/(next-cur))*100) : 100;
-  return { level: lvl, cur: cur, next: next, pct: pct };
+  var lvl = 1;
+  while(xp >= xpForLevel(lvl + 1)) lvl++;
+  var cur = xpForLevel(lvl), next = xpForLevel(lvl + 1);
+  var pct = next > cur ? Math.round(((xp - cur) / (next - cur)) * 100) : 100;
+  return { level: lvl, pct: pct };
 }
-
-/* ============================================================
-   TOASTS
-   ============================================================ */
 function toast(msg){
   var host = document.getElementById("toastHost");
   var el = document.createElement("div");
-  el.className = "toast"; el.textContent = msg;
+  el.className = "toast";
+  el.textContent = msg;
   host.appendChild(el);
-  setTimeout(function(){ el.remove(); }, 3200);
+  setTimeout(function(){ el.remove(); }, 3000);
+}
+function checkAchievements(ctx){
+  var unlockedNow = [];
+  function unlock(id){
+    if(!profile.achievements[id]){
+      profile.achievements[id] = new Date().toISOString();
+      unlockedNow.push(id);
+    }
+  }
+  if(profile.totalCorrect >= 1) unlock("first_note");
+  if(profile.totalCorrect >= 10) unlock("ten_correct");
+  if(profile.totalCorrect >= 100) unlock("century");
+  if(profile.trebleSessions >= 1) unlock("treble_initiate");
+  if(profile.bassSessions >= 1) unlock("bass_initiate");
+  if(profile.earSessions >= 1) unlock("ear_awakened");
+  if(profile.chordCorrect >= 15) unlock("harmony_scholar");
+  if(profile.speedyCorrectCount >= 10) unlock("speed_reader");
+  if(ctx && ctx.perfect && ctx.total >= 10) unlock("perfect_session");
+  unlockedNow.forEach(function(id){
+    var def = ACHIEVEMENTS_DEF.find(function(a){ return a.id === id; });
+    if(def) toast("✦ Thành tựu mới: " + def.title);
+  });
 }
 
 /* ============================================================
-   VEXFLOW RENDERING
+   VEXFLOW RENDERER (Single Note & Multi-Note Chords)
    ============================================================ */
 function getVF(){
   if(window.VexFlow) return window.VexFlow;
   if(window.Vex && window.Vex.Flow) return window.Vex.Flow;
   return null;
 }
-
 var vexflowReady = (async function(){
   try{
     var VF = getVF();
-    if(!VF) throw new Error("VexFlow global not available");
-    if(typeof VF.loadFonts === "function"){
-      await VF.loadFonts("Bravura", "Academico");
-    }
-    if(typeof VF.setFonts === "function"){
-      VF.setFonts("Bravura", "Academico");
-    }
-    if(document.fonts && document.fonts.ready){
-      await document.fonts.ready;
-    }
+    if(!VF) return null;
+    if(typeof VF.loadFonts === "function") await VF.loadFonts("Bravura", "Academico");
+    if(typeof VF.setFonts === "function") VF.setFonts("Bravura", "Academico");
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
     return VF;
-  }catch(err){
-    console.error("VexFlow initialization failed:", err);
-    return null;
-  }
+  }catch(e){ return null; }
 })();
 
-async function renderStaff(container, clef, letter, octave, opts){
+async function renderNotation(container, clef, keysArray, opts){
   if(!container) return;
   container.innerHTML = "";
   var VF = await vexflowReady;
-  var ink = getComputedStyle(document.documentElement).getPropertyValue("--staff-ink").trim() || "#000";
+  var ink = getComputedStyle(document.documentElement).getPropertyValue("--staff-ink").trim() || "#EFE9DD";
   if(!VF){
-    container.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-2);font-size:13px;">Không thể tải bộ ký âm nhạc. Hãy kiểm tra kết nối mạng rồi tải lại trang.</div>';
+    container.innerHTML = '<div style="font-size:12px;color:var(--text-2);">Đang tải phông ký âm...</div>';
     return;
   }
   try{
-    var width = Math.max(220, (opts && opts.width) || 320);
-    var height = Math.max(120, (opts && opts.height) || 170);
+    var width = (opts && opts.width) || 290;
+    var height = (opts && opts.height) || 145;
     var renderer = new VF.Renderer(container, VF.Renderer.Backends.SVG);
     renderer.resize(width, height);
     var ctx = renderer.getContext();
     ctx.setFillStyle(ink);
     ctx.setStrokeStyle(ink);
 
-    var stave = new VF.Stave(10, 10, width - 20);
+    var stave = new VF.Stave(10, 14, width - 20);
     stave.addClef(clef);
     stave.setContext(ctx).draw();
 
-    var key = String(letter).toLowerCase()+"/"+String(octave);
-    var note = new VF.StaveNote({ clef: clef, keys:[key], duration:"w" });
-    if(typeof note.setStyle === "function") note.setStyle({fillStyle: ink, strokeStyle: ink});
+    var note = new VF.StaveNote({ clef: clef, keys: keysArray, duration: "w" });
+    if(typeof note.setStyle === "function") note.setStyle({ fillStyle: ink, strokeStyle: ink });
 
-    var voice = new VF.Voice({ num_beats:1, beat_value:1 });
+    /* Add sharp/flat accidentals if present in keys like c#/4 */
+    keysArray.forEach(function(k, idx){
+      var parts = k.split("/")[0];
+      if(parts.length > 1){
+        var accSym = parts.slice(1);
+        try{
+          var acc = new VF.Accidental(accSym);
+          if(typeof note.addModifier === "function") note.addModifier(acc, idx);
+          else if(typeof note.addAccidental === "function") note.addAccidental(idx, acc);
+        }catch(err){}
+      }
+    });
+
+    var voice = new VF.Voice({ num_beats: 4, beat_value: 4 });
     if(typeof voice.setStrict === "function") voice.setStrict(false);
     voice.addTickables([note]);
-    new VF.Formatter().joinVoices([voice]).format([voice], Math.max(120, width - 70));
+    new VF.Formatter().joinVoices([voice]).format([voice], Math.max(100, width - 85));
     voice.draw(ctx, stave);
-
-    var svg = container.querySelector("svg");
-    if(!svg) throw new Error("VexFlow did not create an SVG");
-    svg.style.display = "block";
-    svg.style.width = "100%";
-    svg.style.height = "auto";
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", clef+" clef, note "+SOLFEGE[letter]);
   }catch(e){
-    console.error("VexFlow render failed:", {clef:clef, letter:letter, octave:octave, error:e});
-    container.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-2);font-size:13px;">Ký âm không thể hiển thị ở câu hỏi này.</div>';
+    container.innerHTML = '<div style="font-size:12px;color:var(--text-2);">Khuông nhạc sẵn sàng</div>';
   }
 }
+
 /* ============================================================
-   ACHIEVEMENT CHECK
+   INTERACTIVE PIANO KEYBOARD COMPONENT (2 Octaves: C3..B4 or C4..B5)
    ============================================================ */
-var newlyUnlocked = [];
-function unlock(id){
-  if(profile.achievements[id]) return;
-  profile.achievements[id] = new Date().toISOString();
-  newlyUnlocked.push(id);
+var WHITE_LAYOUT = [
+  { midi:60, let:"C", oct:4, key:"A" },
+  { midi:62, let:"D", oct:4, key:"S" },
+  { midi:64, let:"E", oct:4, key:"D" },
+  { midi:65, let:"F", oct:4, key:"F" },
+  { midi:67, let:"G", oct:4, key:"G" },
+  { midi:69, let:"A", oct:4, key:"H" },
+  { midi:71, let:"B", oct:4, key:"J" },
+  { midi:72, let:"C", oct:5, key:"K" },
+  { midi:74, let:"D", oct:5, key:"L" },
+  { midi:76, let:"E", oct:5, key:";" },
+  { midi:77, let:"F", oct:5, key:"'" },
+  { midi:79, let:"G", oct:5, key:"" },
+  { midi:81, let:"A", oct:5, key:"" },
+  { midi:83, let:"B", oct:5, key:"" }
+];
+var BLACK_LAYOUT = [
+  { midi:61, name:"C#", leftPct: 7.14 * 1, key:"W" },
+  { midi:63, name:"D#", leftPct: 7.14 * 2, key:"E" },
+  { midi:66, name:"F#", leftPct: 7.14 * 4, key:"T" },
+  { midi:68, name:"G#", leftPct: 7.14 * 5, key:"Y" },
+  { midi:70, name:"A#", leftPct: 7.14 * 6, key:"U" },
+  { midi:73, name:"C#", leftPct: 7.14 * 8, key:"O" },
+  { midi:75, name:"D#", leftPct: 7.14 * 9, key:"P" },
+  { midi:78, name:"F#", leftPct: 7.14 * 11, key:"" },
+  { midi:80, name:"G#", leftPct: 7.14 * 12, key:"" },
+  { midi:82, name:"A#", leftPct: 7.14 * 13, key:"" }
+];
+
+function buildPianoHTML(readoutText){
+  var html = '<div class="piano-console">';
+  html += '  <div class="piano-console-bar">';
+  html += '    <span class="piano-console-brand">Atelier Grand · C4 – B5</span>';
+  html += '    <span class="piano-readout" id="pianoReadout">' + (readoutText || "Bấm phím đàn hoặc gõ phím A–L để dạo đàn") + '</span>';
+  html += '  </div>';
+  html += '  <div class="piano-felt"></div>';
+  html += '  <div class="piano-keys-wrap" id="pianoKeysWrap">';
+  WHITE_LAYOUT.forEach(function(w){
+    html += '<div class="pkey-white" data-midi="'+w.midi+'" data-letter="'+w.let+'">';
+    if(w.key) html += '<span class="k-hint">'+w.key+'</span>';
+    html += '<span class="k-solf">'+SOLFEGE[w.let]+'</span>';
+    html += '<span class="k-let">'+w.let+w.oct+'</span>';
+    html += '</div>';
+  });
+  BLACK_LAYOUT.forEach(function(b){
+    html += '<div class="pkey-black" style="left:'+b.leftPct+'%" data-midi="'+b.midi+'" data-name="'+b.name+'">';
+    html += '<span class="k-let">'+b.name+'</span>';
+    html += '</div>';
+  });
+  html += '  </div>';
+  html += '</div>';
+  return html;
 }
-function checkAchievements(sessionCtx){
-  if(profile.totalCorrect >= 1) unlock("first_note");
-  if(profile.totalCorrect >= 10) unlock("ten_correct");
-  if(profile.totalCorrect >= 100) unlock("century");
-  if(profile.totalQuestions >= 500) unlock("five_hundred");
-  if(profile.trebleSessions >= 1) unlock("treble_initiate");
-  if(profile.bassSessions >= 1) unlock("bass_initiate");
-  if(profile.trebleSessions >= 1 && profile.bassSessions >= 1) unlock("clef_master");
-  if(profile.speedyCorrectCount >= 10) unlock("speed_reader");
-  if(sessionCtx && sessionCtx.perfect && sessionCtx.total >= 10) unlock("perfect_session");
-  if(profile.dailyCount >= 20) unlock("daily_discipline");
+
+function bindPianoEvents(onKeyTriggered){
+  var wrap = document.getElementById("pianoKeysWrap");
+  if(!wrap) return;
+  var isPointerDown = false;
+
+  function triggerEl(el){
+    if(!el) return;
+    var midi = parseInt(el.getAttribute("data-midi"), 10);
+    if(!midi) return;
+    playPianoMidi(midi, 0, 1.35, 0.25);
+    el.classList.add("pressed");
+    setTimeout(function(){ el.classList.remove("pressed"); }, 220);
+    var ro = document.getElementById("pianoReadout");
+    var name = CHROMATIC_NAMES[midi % 12];
+    var oct = Math.floor(midi / 12) - 1;
+    if(ro) ro.textContent = "Đang vang: " + CHROMATIC_VI[name] + " · Quãng " + oct + " (" + Math.round(midiToFreq(midi)) + " Hz)";
+    if(onKeyTriggered) onKeyTriggered(midi, el.getAttribute("data-letter") || name);
+  }
+
+  Array.prototype.forEach.call(wrap.querySelectorAll("[data-midi]"), function(el){
+    el.addEventListener("pointerdown", function(e){
+      e.preventDefault();
+      isPointerDown = true;
+      triggerEl(el);
+    });
+    el.addEventListener("pointerenter", function(){
+      if(isPointerDown) triggerEl(el);
+    });
+  });
+  window.addEventListener("pointerup", function(){ isPointerDown = false; }, { once: false });
+}
+
+function highlightPianoMidis(midis, durMs){
+  var wrap = document.getElementById("pianoKeysWrap");
+  if(!wrap) return;
+  Array.prototype.forEach.call(wrap.querySelectorAll("[data-midi]"), function(el){
+    el.classList.remove("highlight");
+    var m = parseInt(el.getAttribute("data-midi"), 10);
+    if(midis.indexOf(m) !== -1 || midis.indexOf(m + 12) !== -1 || midis.indexOf(m - 12) !== -1){
+      /* Match exact midi if within C4..B5, otherwise octave-fold onto keyboard */
+      if(midis.indexOf(m) !== -1 || (midis.some(function(x){ return (x < 60 || x > 83) && (x % 12 === m % 12) && m < 72; }))){
+        el.classList.add("highlight");
+      }
+    }
+  });
+  if(durMs){
+    setTimeout(function(){
+      if(!wrap) return;
+      Array.prototype.forEach.call(wrap.querySelectorAll(".highlight"), function(el){ el.classList.remove("highlight"); });
+    }, durMs);
+  }
 }
 
 /* ============================================================
-   QUIZ ENGINE
+   NAVIGATION & ICONS
    ============================================================ */
-function startSession(cfg){
+var ROUTES = [
+  { id:"home",     label:"Sảnh Đàn",   icon: function(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>'; } },
+  { id:"sight",    label:"Đọc Khuông", icon: function(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'; } },
+  { id:"ear",      label:"Luyện Tai",  icon: function(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3v4ZM3 19a2 2 0 0 0 2 2h1v-6H3v4Z"/></svg>'; } },
+  { id:"theory",   label:"Nhạc Lý",    icon: function(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'; } },
+  { id:"practice", label:"Đề Luyện",   icon: function(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l4 4v14H7z"/><path d="M9 13h6M9 17h6"/></svg>'; } },
+  { id:"profile",  label:"Hồ Sơ",      icon: function(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/></svg>'; } }
+];
+
+function iconSun(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'; }
+function iconMoon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>'; }
+function iconSoundOn(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>'; }
+function iconSoundOff(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>'; }
+
+function renderNav(){
+  var activeMain = state.route;
+  if(activeMain === "quiz" && state.quiz) activeMain = state.quiz.kind === "ear" ? "ear" : "sight";
+  if(activeMain === "results" && state.lastResult) activeMain = state.lastResult.kind === "ear" ? "ear" : "sight";
+
+  var nav = document.getElementById("navlinks");
+  nav.innerHTML = ROUTES.map(function(r){
+    return '<button data-route="'+r.id+'" class="'+(activeMain===r.id?"active":"")+'">'+r.label+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(nav.querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){ goTo(b.getAttribute("data-route")); });
+  });
+
+  var bot = document.getElementById("bottomlinks");
+  bot.innerHTML = ROUTES.map(function(r){
+    return '<button data-route="'+r.id+'" class="'+(activeMain===r.id?"active":"")+'">'+r.icon()+'<span>'+r.label+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(bot.querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){ goTo(b.getAttribute("data-route")); });
+  });
+
+  document.getElementById("btnTheme").innerHTML = settings.theme === "dark" ? iconSun() : iconMoon();
+  document.getElementById("btnSound").innerHTML = settings.sound ? iconSoundOn() : iconSoundOff();
+
+  var prog = xpProgress(profile.xp);
+  document.getElementById("levelDot").textContent = prog.level;
+  document.getElementById("levelText").textContent = profile.xp + " XP";
+}
+
+function goTo(route){
+  if(state.quiz && state.quiz.timerHandle) clearInterval(state.quiz.timerHandle);
+  if(route !== "quiz") state.quiz = null;
+  state.route = route;
+  render();
+}
+
+document.getElementById("brandHome").addEventListener("click", function(){ goTo("home"); });
+document.getElementById("levelChip").addEventListener("click", function(){ goTo("profile"); });
+document.getElementById("btnTheme").addEventListener("click", function(){
+  settings.theme = settings.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", settings.theme);
+  saveAll();
+  render();
+});
+document.getElementById("btnSound").addEventListener("click", function(){
+  settings.sound = !settings.sound;
+  saveAll();
+  renderNav();
+  if(settings.sound) playPianoMidi(67, 0, 0.7, 0.2);
+});
+
+function buildPagerHTML(current, total, prefixId){
+  var html = '<div class="pager">';
+  html += '<button class="btn btn-ghost btn-sm" id="'+prefixId+'Prev" '+(current<=0?"disabled":"")+'>← Trang trước</button>';
+  html += '<div class="page-dots">';
+  for(var i=0;i<total;i++){
+    html += '<button class="page-dot '+(i===current?"active":"")+'" data-pidx="'+i+'">'+(i+1)+'</button>';
+  }
+  html += '</div>';
+  html += '<button class="btn btn-ghost btn-sm" id="'+prefixId+'Next" '+(current>=total-1?"disabled":"")+'>Trang tiếp →</button>';
+  html += '</div>';
+  return html;
+}
+
+function bindPager(prefixId, current, total, onChange){
+  var prev = document.getElementById(prefixId+"Prev");
+  var next = document.getElementById(prefixId+"Next");
+  if(prev) prev.addEventListener("click", function(){ if(current > 0) onChange(current - 1); });
+  if(next) next.addEventListener("click", function(){ if(current < total - 1) onChange(current + 1); });
+  Array.prototype.forEach.call(document.querySelectorAll(".page-dot[data-pidx]"), function(d){
+    d.addEventListener("click", function(){ onChange(parseInt(d.getAttribute("data-pidx"), 10)); });
+  });
+}
+
+/* ============================================================
+   PAGE 1: HOME / INTERACTIVE CONCERT STUDIO
+   ============================================================ */
+function renderHome(){
+  ensureDaily();
+  var prog = xpProgress(profile.xp);
+  var acc = profile.totalQuestions ? Math.round((profile.totalCorrect / profile.totalQuestions) * 100) + "%" : "—";
+
+  var html = '<div class="deck">';
+  html += '  <div class="deck-header">';
+  html += '    <div>';
+  html += '      <div class="eyebrow">Thính Phòng Luyện Đàn Cổ Điển</div>';
+  html += '      <h1 class="h-serif">Đọc bản nhạc bằng mắt · Thấu hòa âm bằng tai</h1>';
+  html += '    </div>';
+  html += '    <div style="display:flex;gap:8px;">';
+  html += '      <button class="btn btn-secondary btn-sm" id="btnPlayDemoChord">♫ Nghe Hợp Âm Mẫu</button>';
+  html += '      <button class="btn btn-primary btn-sm" id="btnQuickEar">Bắt đầu Luyện Tai →</button>';
+  html += '    </div>';
+  html += '  </div>';
+
+  html += '  <div class="deck-body">';
+  html += '    <div class="stats-row">';
+  html += '      <div class="stat-box"><div class="stat-label">Cấp Độ</div><div class="stat-val">Lv. '+prog.level+'</div><div class="stat-sub">'+prog.pct+'% tới cấp tiếp theo</div></div>';
+  html += '      <div class="stat-box"><div class="stat-label">Độ Chính Xác</div><div class="stat-val">'+acc+'</div><div class="stat-sub">'+profile.totalCorrect+' / '+profile.totalQuestions+' câu đã luyện</div></div>';
+  html += '      <div class="stat-box"><div class="stat-label">Chuỗi Đúng Kỷ Lục</div><div class="stat-val">'+(profile.bestStreak || 0)+'</div><div class="stat-sub">nốt & hợp âm liên tiếp</div></div>';
+  html += '      <div class="stat-box"><div class="stat-label">Mục Tiêu Hôm Nay</div><div class="stat-val">'+profile.dailyCount+' / 20</div><div class="stat-sub">'+(profile.dailyCount>=20?"Đã hoàn thành mục tiêu":"câu luyện trong ngày")+'</div></div>';
+  html += '    </div>';
+
+  html += '    <div class="studio-split">';
+  html += '      <div class="live-staff-card">';
+  html += '        <div>';
+  html += '          <div class="eyebrow">Khuông Nhạc Trực Tiếp</div>';
+  html += '          <div style="font-family:var(--font-serif);font-size:22px;font-weight:700;margin-top:4px;" id="studioNoteTitle">'+state.studioLastNote.label+'</div>';
+  html += '          <p style="font-size:12px;color:var(--text-2);margin-top:4px;max-width:230px;">Chạm phím đàn bên dưới hoặc gõ bàn phím máy tính (A–L, W–P) để nghe tiếng Dương cầm thật và xem nốt hiện tức thì.</p>';
+  html += '        </div>';
+  html += '        <div class="live-staff-box" id="studioLiveStaff"></div>';
+  html += '      </div>';
+
+  html += '      <div class="quick-modes">';
+  html += '        <button class="mode-tile" data-goto="sight"><span class="mode-tile-tag">Sight-Reading</span><span class="mode-tile-title">Đọc Khuông Nhạc</span><span class="mode-tile-desc">Khóa Sol, Khóa Fa & phản xạ đọc nốt</span></button>';
+  html += '        <button class="mode-tile" data-goto="ear"><span class="mode-tile-tag">Mới · Audio Quiz</span><span class="mode-tile-title">Nghe & Đoán Nốt</span><span class="mode-tile-desc">Nghe tiếng đàn trước, đoán nốt & hợp âm</span></button>';
+  html += '        <button class="mode-tile" data-goto="theory"><span class="mode-tile-tag">5 Trang Tương Tác</span><span class="mode-tile-title">Nhạc Lý & Hòa Âm</span><span class="mode-tile-desc">Bấm nghe trực tiếp từng nốt & hợp âm</span></button>';
+  html += '        <button class="mode-tile" data-goto="practice"><span class="mode-tile-tag">Worksheet PDF</span><span class="mode-tile-title">Tạo Đề Luyện Tập</span><span class="mode-tile-desc">Xem từng trang hoặc in đề kèm đáp án</span></button>';
+  html += '      </div>';
+  html += '    </div>';
+
+  html += buildPianoHTML();
+  html += '  </div>';
+
+  html += '  <div class="deck-footer">';
+  html += '    <span class="page-indicator">Sảnh Đàn Tương Tác · Âm thanh Grand Piano tổng hợp thời gian thực</span>';
+  html += '    <div style="display:flex;gap:8px;">';
+  html += '      <button class="btn btn-ghost btn-sm" id="btnHomeSight">Luyện Đọc Nốt →</button>';
+  html += '    </div>';
+  html += '  </div>';
+  html += '</div>';
+
+  document.getElementById("app").innerHTML = html;
+  renderNotation(document.getElementById("studioLiveStaff"), state.studioLastNote.clef, state.studioLastNote.keys, { width: 230, height: 130 });
+
+  bindPianoEvents(function(midi){
+    var key = midiToVexKey(midi);
+    var name = CHROMATIC_NAMES[midi % 12];
+    var oct = Math.floor(midi / 12) - 1;
+    state.studioLastNote = { clef: midi < 60 ? "bass" : "treble", keys: [key], label: CHROMATIC_VI[name] + " · Quãng " + oct };
+    var t = document.getElementById("studioNoteTitle");
+    if(t) t.textContent = state.studioLastNote.label;
+    renderNotation(document.getElementById("studioLiveStaff"), state.studioLastNote.clef, [key], { width: 230, height: 130 });
+  });
+
+  document.getElementById("btnPlayDemoChord").addEventListener("click", function(){
+    var ch = NAMED_CHORDS[Math.floor(Math.random() * NAMED_CHORDS.length)];
+    var qObj = CHORD_QUALITIES.find(function(q){ return q.id === ch.quality; });
+    var midis = qObj.intervals.map(function(iv){ return ch.root + iv; });
+    playChordMidis(midis, false);
+    highlightPianoMidis(midis, 900);
+    state.studioLastNote = { clef: "treble", keys: ch.keys, label: ch.vi + " (" + ch.label + ")" };
+    var t = document.getElementById("studioNoteTitle");
+    if(t) t.textContent = state.studioLastNote.label;
+    renderNotation(document.getElementById("studioLiveStaff"), "treble", ch.keys, { width: 230, height: 130 });
+  });
+
+  document.getElementById("btnQuickEar").addEventListener("click", function(){ goTo("ear"); });
+  document.getElementById("btnHomeSight").addEventListener("click", function(){ goTo("sight"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".mode-tile[data-goto]"), function(el){
+    el.addEventListener("click", function(){ goTo(el.getAttribute("data-goto")); });
+  });
+}
+
+/* ============================================================
+   PAGE 2: SIGHT-READING SETUP
+   ============================================================ */
+function renderSightSetup(){
+  var s = state.sightSetup;
+  var html = '<div class="deck">';
+  html += '  <div class="deck-header">';
+  html += '    <div>';
+  html += '      <div class="eyebrow">Luyện Thị Tấu · Sight-Reading</div>';
+  html += '      <h1 class="h-serif">Cấu hình phiên đọc khuông nhạc</h1>';
+  html += '    </div>';
+  html += '    <button class="btn btn-primary" id="btnStartSight">Bắt đầu phiên đọc →</button>';
+  html += '  </div>';
+
+  html += '  <div class="deck-body">';
+  html += '    <div class="setup-cols">';
+  html += renderOptGroup("1. Chọn Khóa Nhạc", "clef", CLEFS, s.clef, "opt-grid-3");
+  html += renderOptGroup("2. Độ Khó Khuông", "difficulty", DIFFICULTIES, s.difficulty, "opt-grid");
+  html += renderOptGroup("3. Chế Độ Thử Thách", "mode", MODES, s.mode, "opt-grid-3");
+  html += '      <div class="card">';
+  html += '        <div class="opt-group-label">4. Số Câu Hỏi</div>';
+  html += '        <div class="opt-grid">';
+  [10, 15, 20, 30].forEach(function(n){
+    html += '<button class="opt-card '+(s.count===n?"selected":"")+'" data-field="count" data-val="'+n+'"><div class="o-title">'+n+' câu</div><div class="o-desc">'+(s.mode==="speed"?"Không giới hạn trong 60s":"Một phiên gọn gàng")+'</div></button>';
+  });
+  html += '        </div>';
+  html += '      </div>';
+  html += '    </div>';
+  html += '  </div>';
+
+  html += '  <div class="deck-footer">';
+  html += '    <span class="page-indicator">Mẹo: Khi vào bài, bạn có thể bấm nút ĐÔ–SI hoặc gõ trực tiếp lên phím đàn Piano.</span>';
+  html += '    <button class="btn btn-primary" id="btnStartSight2">Vào Phiên Luyện Tập →</button>';
+  html += '  </div>';
+  html += '</div>';
+
+  document.getElementById("app").innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll(".opt-card"), function(b){
+    b.addEventListener("click", function(){
+      var f = b.getAttribute("data-field"), v = b.getAttribute("data-val");
+      state.sightSetup[f] = f === "count" ? parseInt(v, 10) : v;
+      renderSightSetup();
+    });
+  });
+  var startFn = function(){ startQuizSession("sight", Object.assign({}, state.sightSetup)); };
+  document.getElementById("btnStartSight").addEventListener("click", startFn);
+  document.getElementById("btnStartSight2").addEventListener("click", startFn);
+}
+
+/* ============================================================
+   PAGE 3: EAR TRAINING SETUP (Đoán Nốt & Hợp Âm Nghe Trước)
+   ============================================================ */
+function renderEarSetup(){
+  var s = state.earSetup;
+  var html = '<div class="deck">';
+  html += '  <div class="deck-header">';
+  html += '    <div>';
+  html += '      <div class="eyebrow">Luyện Cảm Âm · Ear Training</div>';
+  html += '      <h1 class="h-serif">Nghe âm thanh trước — Đoán nốt & hợp âm</h1>';
+  html += '    </div>';
+  html += '    <button class="btn btn-primary" id="btnStartEar">Bắt đầu Luyện Tai →</button>';
+  html += '  </div>';
+
+  html += '  <div class="deck-body">';
+  html += '    <div class="setup-cols">';
+  html += renderOptGroup("1. Nội Dung Luyện Nghe", "earType", EAR_TYPES, s.earType, "opt-grid-3");
+  html += '      <div class="card">';
+  html += '        <div class="opt-group-label">2. Cấp Độ Thính Giác</div>';
+  html += '        <div class="opt-grid">';
+  [
+    { id:"easy",   name:"Cơ bản",     desc: s.earType==="note" ? "7 nốt tự nhiên C4–B4" : "Các hợp âm Trưởng / Thứ cốt lõi" },
+    { id:"normal", name:"Mở rộng",    desc: s.earType==="note" ? "2 quãng tám C3–B4" : "Thêm hợp âm Giảm, Bảy Át, Maj7" },
+    { id:"hard",   name:"Chuyên sâu", desc: s.earType==="note" ? "Bao gồm cả nốt thăng (♯)" : "Đầy đủ 8 màu sắc hòa âm cổ điển" },
+    { id:"expert", name:"Thính phòng",desc: "Đảo thế / dải cao độ rộng" }
+  ].forEach(function(d){
+    html += '<button class="opt-card '+(s.difficulty===d.id?"selected":"")+'" data-field="difficulty" data-val="'+d.id+'"><div class="o-title">'+d.name+'</div><div class="o-desc">'+d.desc+'</div></button>';
+  });
+  html += '        </div>';
+  html += '      </div>';
+  html += renderOptGroup("3. Chế Độ Luyện", "mode", MODES, s.mode, "opt-grid-3");
+  html += '      <div class="card">';
+  html += '        <div class="opt-group-label">4. Số Câu Nghe</div>';
+  html += '        <div class="opt-grid">';
+  [10, 15, 20, 30].forEach(function(n){
+    html += '<button class="opt-card '+(s.count===n?"selected":"")+'" data-field="count" data-val="'+n+'"><div class="o-title">'+n+' câu</div><div class="o-desc">Có nút nghe lại & nốt chuẩn C4</div></button>';
+  });
+  html += '        </div>';
+  html += '      </div>';
+  html += '    </div>';
+  html += '  </div>';
+
+  html += '  <div class="deck-footer">';
+  html += '    <span class="page-indicator">Âm thanh sẽ tự động vang lên ở đầu mỗi câu. Sau khi chọn đáp án, khuông nhạc & phím đàn sẽ hé lộ!</span>';
+  html += '    <button class="btn btn-primary" id="btnStartEar2">Bắt Đầu Nghe & Đoán →</button>';
+  html += '  </div>';
+  html += '</div>';
+
+  document.getElementById("app").innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll(".opt-card"), function(b){
+    b.addEventListener("click", function(){
+      var f = b.getAttribute("data-field"), v = b.getAttribute("data-val");
+      state.earSetup[f] = f === "count" ? parseInt(v, 10) : v;
+      renderEarSetup();
+    });
+  });
+  var startFn = function(){
+    settings.sound = true;
+    ensureAudio();
+    startQuizSession("ear", Object.assign({}, state.earSetup));
+  };
+  document.getElementById("btnStartEar").addEventListener("click", startFn);
+  document.getElementById("btnStartEar2").addEventListener("click", startFn);
+}
+
+function renderOptGroup(title, field, list, selected, gridClass){
+  var html = '<div class="card"><div class="opt-group-label">'+title+'</div><div class="'+gridClass+'">';
+  list.forEach(function(it){
+    html += '<button class="opt-card '+(selected===it.id?"selected":"")+'" data-field="'+field+'" data-val="'+it.id+'"><div class="o-title">'+it.name+'</div><div class="o-desc">'+it.desc+'</div></button>';
+  });
+  html += '</div></div>';
+  return html;
+}
+
+/* ============================================================
+   UNIFIED QUIZ ENGINE (Sight-Reading & Ear Training)
+   ============================================================ */
+function noteIndex(letter, octave){ return octave * 7 + LETTERS.indexOf(letter); }
+function pickSightNote(clef, difficulty, avoidId){
+  var effClef = clef === "both" ? (Math.random() < 0.5 ? "treble" : "bass") : clef;
+  var r = RANGES[effClef][difficulty];
+  var list = [];
+  for(var i = noteIndex(r.from.l, r.from.o); i <= noteIndex(r.to.l, r.to.o); i++){
+    list.push({ letter: LETTERS[i % 7], octave: Math.floor(i / 7) });
+  }
+  var pick, tries = 0;
+  do{
+    pick = list[Math.floor(Math.random() * list.length)];
+    tries++;
+  }while(avoidId && (pick.letter + pick.octave) === avoidId && tries < 10);
+  var midi = midiFromLetterOct(pick.letter, pick.octave, 0);
+  return {
+    id: pick.letter + pick.octave,
+    promptType: "sight",
+    clef: effClef,
+    keys: [pick.letter.toLowerCase() + "/" + pick.octave],
+    midis: [midi],
+    answerId: pick.letter,
+    answerLabel: SOLFEGE[pick.letter] + " (" + pick.letter + pick.octave + ")",
+    options: LETTERS.map(function(l){ return { id: l, main: SOLFEGE[l], sub: l }; })
+  };
+}
+
+function buildEarQuestion(cfg, avoidId){
+  var diff = cfg.difficulty;
+  if(cfg.earType === "note"){
+    var pool = [];
+    if(diff === "easy"){
+      LETTERS.forEach(function(l){ pool.push({ name: l, oct: 4, midi: midiFromLetterOct(l, 4, 0) }); });
+    } else if(diff === "normal"){
+      [3, 4].forEach(function(o){
+        LETTERS.forEach(function(l){ pool.push({ name: l, oct: o, midi: midiFromLetterOct(l, o, 0) }); });
+      });
+    } else {
+      var octs = diff === "expert" ? [3, 4, 5] : [4];
+      octs.forEach(function(o){
+        CHROMATIC_NAMES.forEach(function(cn, semi){
+          pool.push({ name: cn, oct: o, midi: (o + 1) * 12 + semi });
+        });
+      });
+    }
+    var pick, tries = 0;
+    do{
+      pick = pool[Math.floor(Math.random() * pool.length)];
+      tries++;
+    }while(avoidId && (pick.name + pick.oct) === avoidId && tries < 12);
+
+    var opts = (diff === "easy" || diff === "normal")
+      ? LETTERS.map(function(l){ return { id: l, main: SOLFEGE[l], sub: l }; })
+      : CHROMATIC_NAMES.map(function(cn){ return { id: cn, main: CHROMATIC_VI[cn].split(" ")[0], sub: cn }; });
+
+    return {
+      id: pick.name + pick.oct,
+      promptType: "ear_note",
+      clef: pick.midi < 60 ? "bass" : "treble",
+      keys: [midiToVexKey(pick.midi)],
+      midis: [pick.midi],
+      answerId: pick.name,
+      answerLabel: CHROMATIC_VI[pick.name] + " (Quãng " + pick.oct + ")",
+      options: opts
+    };
+  }
+
+  if(cfg.earType === "chord_name"){
+    var countLimit = diff === "easy" ? 6 : (diff === "normal" ? 8 : NAMED_CHORDS.length);
+    var cPool = NAMED_CHORDS.slice(0, countLimit);
+    var ch, t2 = 0;
+    do{
+      ch = cPool[Math.floor(Math.random() * cPool.length)];
+      t2++;
+    }while(avoidId && ch.id === avoidId && t2 < 10);
+    var qDef = CHORD_QUALITIES.find(function(q){ return q.id === ch.quality; });
+    var shift = (diff === "expert" && Math.random() < 0.4) ? -12 : 0;
+    var midis = qDef.intervals.map(function(iv){ return ch.root + shift + iv; });
+
+    return {
+      id: ch.id,
+      promptType: "ear_chord",
+      clef: "treble",
+      keys: ch.keys,
+      midis: midis,
+      answerId: ch.id,
+      answerLabel: ch.vi + " (" + ch.label + ")",
+      options: cPool.map(function(c){ return { id: c.id, main: c.label, sub: c.vi }; })
+    };
+  }
+
+  /* chord_quality */
+  var qCount = diff === "easy" ? 2 : (diff === "normal" ? 4 : CHORD_QUALITIES.length);
+  var qPool = CHORD_QUALITIES.slice(0, qCount);
+  var qPick, t3 = 0;
+  do{
+    qPick = qPool[Math.floor(Math.random() * qPool.length)];
+    t3++;
+  }while(avoidId && qPick.id === avoidId && t3 < 10);
+
+  var roots = [58, 60, 62, 64, 65, 67, 69];
+  var rootMidi = roots[Math.floor(Math.random() * roots.length)];
+  var qMidis = qPick.intervals.map(function(iv){ return rootMidi + iv; });
+  var vexKeys = qMidis.map(midiToVexKey);
+  var rootName = CHROMATIC_NAMES[rootMidi % 12];
+
+  return {
+    id: qPick.id,
+    promptType: "ear_quality",
+    clef: "treble",
+    keys: vexKeys,
+    midis: qMidis,
+    answerId: qPick.id,
+    answerLabel: CHROMATIC_VI[rootName] + " — " + qPick.name,
+    options: qPool.map(function(q){ return { id: q.id, main: q.short, sub: q.name.split(" (")[0] }; })
+  };
+}
+
+function startQuizSession(kind, cfg){
   var totalQ = cfg.mode === "speed" ? 9999 : cfg.count;
   state.quiz = {
+    kind: kind,
     cfg: cfg,
     index: 0,
     total: totalQ,
@@ -843,810 +1924,782 @@ function startSession(cfg){
     correct: 0,
     wrong: 0,
     streak: 0,
-    bestStreakSession: 0,
-    lives: cfg.mode === "perfect" ? 1 : null,
+    bestStreak: 0,
     mistakes: [],
     responses: [],
-    currentNote: null,
-    awaitingAnswer: true,
-    startedAt: Date.now(),
-    questionStartedAt: null,
+    currentQ: null,
+    awaiting: true,
+    questionStartedAt: Date.now(),
     timeLeft: cfg.mode === "speed" ? 60 : null,
     timerHandle: null,
-    trebleUsed: 0, bassUsed: 0,
-    trebleCorrectS: 0, bassCorrectS: 0,
-    streakBonusHit: {}
+    trebleUsed: 0,
+    bassUsed: 0
   };
-  newlyUnlocked = [];
   state.route = "quiz";
-  nextQuestion();
+  advanceQuestion();
+
   if(cfg.mode === "speed"){
     state.quiz.timerHandle = setInterval(function(){
       if(!state.quiz) return;
       state.quiz.timeLeft--;
       if(state.quiz.timeLeft <= 0){
         clearInterval(state.quiz.timerHandle);
-        finishSession();
+        finishQuizSession();
       } else {
-        var tEl = document.getElementById("quizTimer");
-        if(tEl){ tEl.textContent = state.quiz.timeLeft+"s"; tEl.classList.toggle("low", state.quiz.timeLeft<=10); }
+        var el = document.getElementById("quizTimerBadge");
+        if(el) el.textContent = "⏱ " + state.quiz.timeLeft + "s";
       }
     }, 1000);
   }
   render();
 }
-function nextQuestion(){
-  var q = state.quiz;
-  var prevKey = q.currentNote ? q.currentNote.letter+q.currentNote.octave : null;
-  q.currentNote = pickNote(q.cfg.clef, q.cfg.difficulty, prevKey);
-  q.awaitingAnswer = true;
-  q.questionStartedAt = Date.now();
+
+function advanceQuestion(){
+  var qz = state.quiz;
+  var prevId = qz.currentQ ? qz.currentQ.id : null;
+  qz.currentQ = qz.kind === "sight"
+    ? pickSightNote(qz.cfg.clef, qz.cfg.difficulty, prevId)
+    : buildEarQuestion(qz.cfg, prevId);
+  qz.awaiting = true;
+  qz.questionStartedAt = Date.now();
 }
-function submitAnswer(letter){
-  var q = state.quiz;
-  if(!q || !q.awaitingAnswer) return;
-  q.awaitingAnswer = false;
-  var correctLetter = q.currentNote.letter;
-  var isCorrect = letter === correctLetter;
-  var responseMs = Date.now() - q.questionStartedAt;
+
+function playCurrentEarPrompt(arpeggio){
+  var qz = state.quiz;
+  if(!qz || !qz.currentQ) return;
+  var orb = document.getElementById("earPlayOrb");
+  if(orb){
+    orb.classList.remove("playing");
+    void orb.offsetWidth;
+    orb.classList.add("playing");
+    setTimeout(function(){ if(orb) orb.classList.remove("playing"); }, 950);
+  }
+  if(qz.currentQ.midis.length === 1){
+    playPianoMidi(qz.currentQ.midis[0], 0, 1.55, 0.27);
+  } else {
+    playChordMidis(qz.currentQ.midis, !!arpeggio);
+  }
+}
+
+function renderQuiz(){
+  var qz = state.quiz;
+  var cq = qz.currentQ;
+  var isEar = qz.kind === "ear";
+  var counter = qz.displayTotal ? ("Câu " + (qz.index + 1) + " / " + qz.displayTotal) : ("Câu " + (qz.index + 1));
+  var pct = qz.displayTotal ? Math.round((qz.index / qz.displayTotal) * 100) : 100;
+
+  var html = '<div class="deck">';
+  html += '  <div class="deck-header">';
+  html += '    <div style="flex:1;">';
+  html += '      <div class="eyebrow">' + (isEar ? "Luyện Cảm Âm · Nghe Trước Đoán Sau" : "Luyện Đọc Khuông · " + (cq.clef==="treble"?"Khóa Sol":"Khóa Fa")) + '</div>';
+  html += '      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">';
+  html += '        <h2 class="h-serif" style="font-size:24px;">' + counter + '</h2>';
+  html += '        <div style="display:flex;gap:14px;font-size:13px;font-weight:600;">';
+  if(qz.cfg.mode === "speed") html += '<span id="quizTimerBadge" style="color:var(--accent-text);">⏱ '+qz.timeLeft+'s</span>';
+  html += '          <span>Điểm: <b id="qScoreVal">'+qz.score+'</b></span>';
+  html += '          <span>Chuỗi: <b id="qStreakVal">'+qz.streak+'</b></span>';
+  html += '        </div>';
+  html += '      </div>';
+  if(qz.displayTotal) html += '      <div class="progress-line"><div class="progress-fill" style="width:'+pct+'%"></div></div>';
+  html += '    </div>';
+  html += '  </div>';
+
+  html += '  <div class="deck-body">';
+  html += '    <div class="quiz-stage-grid">';
+  /* Left Panel: Staff or Ear Audio Orb */
+  html += '      <div class="notation-panel">';
+  if(isEar){
+    html += '        <div class="ear-orb-wrap" id="earMysteryBox">';
+    html += '          <button class="ear-orb" id="earPlayOrb" title="Bấm để nghe lại âm thanh">';
+    html += '            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>';
+    html += '          </button>';
+    html += '          <div style="font-family:var(--font-serif);font-size:21px;font-weight:600;">Lắng nghe & nhận diện</div>';
+    html += '          <div class="ear-actions">';
+    html += '            <button class="btn btn-secondary btn-sm" id="btnReplayBlock">♫ Nghe lại</button>';
+    if(cq.midis.length > 1){
+      html += '          <button class="btn btn-secondary btn-sm" id="btnReplayArp">♪ Nghe rải nốt (Arpeggio)</button>';
+    }
+    html += '            <button class="btn btn-ghost btn-sm" id="btnRefC4" title="Nghe nốt Đô trung C4 làm mốc so sánh">Chuẩn Đô (C4)</button>';
+    html += '          </div>';
+    html += '        </div>';
+    html += '        <div class="staff-holder" id="quizRevealStaff" style="display:none;"></div>';
+  } else {
+    html += '        <div class="staff-holder" id="quizSightStaff"></div>';
+    html += '        <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">';
+    html += '          <span style="font-size:12.5px;color:var(--text-2);">Đây là nốt gì trên khuông?</span>';
+    html += '          <button class="btn btn-ghost btn-sm" id="btnHintListen">♫ Nghe thử cao độ</button>';
+    html += '        </div>';
+  }
+  html += '      </div>';
+
+  /* Right Panel: Answer Choices */
+  var colsClass = cq.options.length === 7 ? "answer-grid cols-7" : "answer-grid";
+  html += '      <div class="answer-panel">';
+  html += '        <div>';
+  html += '          <div class="opt-group-label">' + (isEar ? "Chọn đáp án bạn nghe được" : "Chọn tên nốt tương ứng") + '</div>';
+  html += '          <div class="'+colsClass+'" id="quizAnswerGrid">';
+  cq.options.forEach(function(opt){
+    html += '<button class="ans-btn" data-ans="'+opt.id+'"><span class="a-main">'+opt.main+'</span><span class="a-sub">'+opt.sub+'</span></button>';
+  });
+  html += '          </div>';
+  html += '        </div>';
+  html += '        <div class="feedback-banner" id="quizFeedback"></div>';
+  html += '      </div>';
+  html += '    </div>';
+
+  /* Interactive Piano at bottom of Quiz too! */
+  html += buildPianoHTML(isEar ? "Sau khi chọn đáp án, phím đàn của câu hỏi sẽ sáng lên tại đây" : "Bạn có thể bấm trực tiếp phím đàn Piano bên dưới để trả lời!");
+  html += '  </div>';
+
+  html += '  <div class="deck-footer">';
+  html += '    <button class="btn btn-ghost btn-sm" id="btnQuitQuiz">← Kết thúc sớm</button>';
+  html += '    <span class="page-indicator">' + (isEar ? "Phím tắt: Space để nghe lại" : "Phím tắt: Phím 1–7 hoặc C D E F G A B") + '</span>';
+  html += '  </div>';
+  html += '</div>';
+
+  document.getElementById("app").innerHTML = html;
+
+  if(!isEar){
+    renderNotation(document.getElementById("quizSightStaff"), cq.clef, cq.keys, { width: 310, height: 150 });
+    document.getElementById("btnHintListen").addEventListener("click", function(){
+      playPianoMidi(cq.midis[0], 0, 1.3, 0.24);
+    });
+  } else {
+    setTimeout(function(){ playCurrentEarPrompt(false); }, 140);
+    document.getElementById("earPlayOrb").addEventListener("click", function(){ playCurrentEarPrompt(false); });
+    document.getElementById("btnReplayBlock").addEventListener("click", function(){ playCurrentEarPrompt(false); });
+    var arpBtn = document.getElementById("btnReplayArp");
+    if(arpBtn) arpBtn.addEventListener("click", function(){ playCurrentEarPrompt(true); });
+    document.getElementById("btnRefC4").addEventListener("click", function(){
+      playPianoMidi(60, 0, 1.1, 0.22);
+      highlightPianoMidis([60], 600);
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#quizAnswerGrid .ans-btn"), function(b){
+    b.addEventListener("click", function(){ submitQuizAnswer(b.getAttribute("data-ans")); });
+  });
+
+  bindPianoEvents(function(midi, keyName){
+    /* Allow answering Sight-Reading or Single-Note Ear Training directly via Piano keys! */
+    if(qz.awaiting && (qz.kind === "sight" || qz.cfg.earType === "note")){
+      var candidate = (qz.kind === "sight" || qz.cfg.difficulty === "easy" || qz.cfg.difficulty === "normal")
+        ? CHROMATIC_NAMES[midi % 12].charAt(0)
+        : CHROMATIC_NAMES[midi % 12];
+      submitQuizAnswer(candidate, true);
+    }
+  });
+
+  document.getElementById("btnQuitQuiz").addEventListener("click", function(){
+    if(qz.index > 0) finishQuizSession();
+    else goTo(isEar ? "ear" : "sight");
+  });
+}
+
+function submitQuizAnswer(givenId, playedFromPiano){
+  var qz = state.quiz;
+  if(!qz || !qz.awaiting) return;
+  qz.awaiting = false;
+
+  var cq = qz.currentQ;
+  var isCorrect = givenId === cq.answerId;
+  var ms = Date.now() - qz.questionStartedAt;
 
   profile.totalQuestions++;
   ensureDaily();
   profile.dailyCount++;
-  var nl = correctLetter;
-  if(!profile.noteStats[nl]) profile.noteStats[nl] = { correct:0, total:0 };
-  profile.noteStats[nl].total++;
-  if(q.currentNote.clef === "treble"){ q.trebleUsed++; profile.trebleTotal++; } else { q.bassUsed++; profile.bassTotal++; }
-  profile.sumResponseMs += responseMs;
-  profile.fastestMs = profile.fastestMs===null ? responseMs : Math.min(profile.fastestMs, responseMs);
-  profile.slowestMs = profile.slowestMs===null ? responseMs : Math.max(profile.slowestMs, responseMs);
+  profile.sumResponseMs += ms;
+  profile.fastestMs = profile.fastestMs === null ? ms : Math.min(profile.fastestMs, ms);
 
-  var pointsGained = 0;
+  if(qz.kind === "sight"){
+    var baseLet = cq.answerId.charAt(0);
+    if(!profile.noteStats[baseLet]) profile.noteStats[baseLet] = { correct:0, total:0 };
+    profile.noteStats[baseLet].total++;
+    if(cq.clef === "treble"){ qz.trebleUsed++; profile.trebleTotal++; }
+    else { qz.bassUsed++; profile.bassTotal++; }
+  } else {
+    profile.earTotal++;
+  }
+
+  var gained = 0;
   if(isCorrect){
     profile.totalCorrect++;
-    profile.noteStats[nl].correct++;
-    if(q.currentNote.clef==="treble"){ q.trebleCorrectS++; profile.trebleCorrect++; } else { q.bassCorrectS++; profile.bassCorrect++; }
-    q.correct++; q.streak++; q.bestStreakSession = Math.max(q.bestStreakSession, q.streak);
-    profile.bestStreak = Math.max(profile.bestStreak, q.streak);
-    pointsGained += 10;
-    if(responseMs < 1500){ pointsGained += 5; profile.speedyCorrectCount++; }
-    else if(responseMs < 3000){ pointsGained += 3; }
-    var streakBonuses = {3:5,5:10,10:20,20:50};
-    if(streakBonuses[q.streak] && !q.streakBonusHit[q.streak]){
-      pointsGained += streakBonuses[q.streak];
-      q.streakBonusHit[q.streak] = true;
+    qz.correct++;
+    qz.streak++;
+    qz.bestStreak = Math.max(qz.bestStreak, qz.streak);
+    profile.bestStreak = Math.max(profile.bestStreak, qz.streak);
+
+    if(qz.kind === "sight"){
+      var bl = cq.answerId.charAt(0);
+      profile.noteStats[bl].correct++;
+      if(cq.clef === "treble") profile.trebleCorrect++; else profile.bassCorrect++;
+      if(!playedFromPiano) playPianoMidi(cq.midis[0], 0, 1.1, 0.24);
+    } else {
+      profile.earCorrect++;
+      if(qz.cfg.earType !== "note") profile.chordCorrect++;
+      sfxSuccessChime();
     }
-    sfxCorrect();
+
+    gained = 12 + (ms < 1500 ? 6 : (ms < 3000 ? 3 : 0));
+    if(ms < 1500) profile.speedyCorrectCount++;
   } else {
     profile.totalWrong++;
-    q.wrong++; q.streak = 0;
-    q.mistakes.push({ note: correctLetter+"/"+q.currentNote.octave, expected: SOLFEGE[correctLetter], given: SOLFEGE[letter]||"—", clef: q.currentNote.clef });
-    sfxWrong();
-    if(q.cfg.mode === "perfect"){ q.lives--; }
-  }
-  q.score += pointsGained;
-  profile.xp += pointsGained;
-
-  q.responses.push({ correct:isCorrect, ms: responseMs });
-
-  var prevLevel = xpProgress(profile.xp - pointsGained).level;
-  var newLevel = xpProgress(profile.xp).level;
-  var leveledUp = newLevel > prevLevel;
-
-  renderQuizFeedback(isCorrect, correctLetter);
-
-  var endNow = false;
-  if(q.cfg.mode === "perfect" && !isCorrect) endNow = true;
-  if(q.cfg.mode !== "speed" && (q.index+1) >= q.total) endNow = true;
-
-  setTimeout(function(){
-    if(leveledUp) toast("LEVEL UP — Level "+newLevel);
-    q.index++;
-    if(endNow){ finishSession(); }
-    else { nextQuestion(); render(); }
-  }, isCorrect ? 550 : 900);
-}
-function finishSession(){
-  var q = state.quiz;
-  if(q.timerHandle) clearInterval(q.timerHandle);
-  profile.bestScore = Math.max(profile.bestScore, q.score);
-  if(q.trebleUsed > 0) profile.trebleSessions++;
-  if(q.bassUsed > 0) profile.bassSessions++;
-
-  var avgMs = q.responses.length ? Math.round(q.responses.reduce(function(a,r){return a+r.ms;},0)/q.responses.length) : 0;
-  var session = {
-    date: new Date().toISOString(),
-    mode: q.cfg.mode, clef: q.cfg.clef, difficulty: q.cfg.difficulty,
-    questions: q.index, correct: q.correct, wrong: q.wrong,
-    accuracy: q.index ? Math.round((q.correct/q.index)*100) : 0,
-    score: q.score, xp: q.score, bestStreak: q.bestStreakSession,
-    avgResponseMs: avgMs
-  };
-  profile.sessions.unshift(session);
-  if(profile.sessions.length > 60) profile.sessions.length = 60;
-
-  checkAchievements({ perfect: q.wrong===0, total: q.index });
-  saveAll();
-  if(newlyUnlocked.length){ sfxAchievement(); newlyUnlocked.forEach(function(id){ var a=ACHIEVEMENTS_DEF.find(function(x){return x.id===id;}); if(a) toast("ACHIEVEMENT UNLOCKED — "+a.title); }); }
-  else sfxComplete();
-
-  state.route = "results";
-  state.lastSession = session;
-  state.lastQuiz = q;
-  state.quiz = null;
-  render();
-}
-
-/* ============================================================
-   PERSISTENCE
-   ============================================================ */
-var saveTimer = null;
-function saveAll(){
-  storageSet("ptp_profile", profile);
-  storageSet("ptp_settings", settings);
-}
-function loadAll(){
-  return Promise.all([
-    storageGet("ptp_profile", null),
-    storageGet("ptp_settings", null)
-  ]).then(function(res){
-    if(res[0]) profile = Object.assign(JSON.parse(JSON.stringify(DEFAULT_PROFILE)), res[0]);
-    if(res[1]) settings = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), res[1]);
-    ensureDaily();
-    document.documentElement.setAttribute("data-theme", settings.theme);
-  });
-}
-
-/* ============================================================
-   RENDER: NAV
-   ============================================================ */
-var ROUTES = [
-  { id:"home", label:"Home", icon: iconHome },
-  { id:"setup", label:"Training", icon: iconTraining },
-  { id:"stats", label:"Statistics", icon: iconStats },
-  { id:"achievements", label:"Achievements", icon: iconTrophy },
-  { id:"practice", label:"Practice", icon: iconDoc },
-  { id:"theory", label:"Music Theory", icon: iconTheory }
-];
-function iconHome(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>'; }
-function iconTraining(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'; }
-function iconStats(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>'; }
-function iconTrophy(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5"/></svg>'; }
-function iconDoc(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>'; }
-function iconTheory(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h16M4 16h16M4 21h16"/><path d="M7 3v18M17 3v18"/></svg>'; }
-function iconSun(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'; }
-function iconMoon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>'; }
-function iconSoundOn(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>'; }
-function iconSoundOff(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>'; }
-
-function renderNav(){
-  var nav = document.getElementById("navlinks");
-  nav.innerHTML = ROUTES.map(function(r){
-    return '<button data-route="'+r.id+'" class="'+(state.route===r.id?"active":"")+'">'+r.label+'</button>';
-  }).join("");
-  Array.prototype.forEach.call(nav.querySelectorAll("button"), function(b){
-    b.addEventListener("click", function(){ goTo(b.getAttribute("data-route")); });
-  });
-
-  var bottom = document.getElementById("bottomlinks");
-  bottom.innerHTML = ROUTES.map(function(r){
-    return '<button data-route="'+r.id+'" class="'+(state.route===r.id?"active":"")+'">'+r.icon()+'<span>'+r.label+'</span></button>';
-  }).join("");
-  Array.prototype.forEach.call(bottom.querySelectorAll("button"), function(b){
-    b.addEventListener("click", function(){ goTo(b.getAttribute("data-route")); });
-  });
-
-  document.getElementById("btnTheme").innerHTML = settings.theme==="dark" ? iconSun() : iconMoon();
-  document.getElementById("btnSound").innerHTML = settings.sound ? iconSoundOn() : iconSoundOff();
-
-  var prog = xpProgress(profile.xp);
-  document.getElementById("levelDot").textContent = prog.level;
-  document.getElementById("levelText").textContent = profile.xp+" XP";
-}
-function goTo(route){
-  if(state.route === "quiz" && route !== "quiz"){
-    if(state.quiz && state.quiz.timerHandle) clearInterval(state.quiz.timerHandle);
-    state.quiz = null;
-  }
-  state.route = route;
-  render();
-  window.scrollTo({top:0, behavior:"auto"});
-}
-
-document.getElementById("btnTheme").addEventListener("click", function(){
-  settings.theme = settings.theme==="dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", settings.theme);
-  saveAll(); renderNav();
-});
-document.getElementById("btnSound").addEventListener("click", function(){
-  settings.sound = !settings.sound;
-  saveAll(); renderNav();
-  if(settings.sound) beep(660,90,"sine",0,0.06);
-});
-
-/* ============================================================
-   RENDER: HOME
-   ============================================================ */
-function renderHome(){
-  ensureDaily();
-  var prog = xpProgress(profile.xp);
-  var avg = profile.totalQuestions ? Math.round((profile.totalCorrect/profile.totalQuestions)*100) : null;
-  var html = '';
-  html += '<div class="page">';
-  html += '  <div class="hero-row">';
-  html += '    <div>';
-  html += '      <div class="eyebrow">Piano Note Trainer</div>';
-  html += '      <h1 class="h-title">Train your eyes.<br/>Know your notes.</h1>';
-  html += '      <p class="h-sub">Sight-read treble and bass clef notation with focused, timed drills. Track your accuracy note by note.</p>';
-  html += '    </div>';
-  html += '    <div class="hero-actions">';
-  html += '      <button class="btn btn-primary" id="startTrainingBtn">Start Training</button>';
-  html += '      <button class="btn btn-secondary" id="goPracticeBtn">Practice Sheet</button>';
-  html += '    </div>';
-  html += '  </div>';
-
-  html += '  <div class="section-title">Overview</div>';
-  html += '  <div class="grid-stats">';
-  html += statCard("Level", prog.level, prog.pct+"% to next level");
-  html += statCard("Best Score", profile.bestScore || "—", profile.bestScore ? "personal best" : "no sessions yet");
-  html += statCard("Best Streak", profile.bestStreak || "—", "consecutive correct");
-  html += statCard("Today", profile.dailyCount+" / 20", profile.dailyCount>=20 ? "daily goal complete" : "questions answered");
-  html += '  </div>';
-
-  if(profile.totalQuestions > 0){
-    html += '  <div class="section-title">Accuracy</div>';
-    html += '  <div class="card">';
-    html += '    <div style="display:flex;justify-content:space-between;align-items:center;">';
-    html += '      <div><div class="stat-value">'+avg+'%</div><div class="stat-sub">'+profile.totalCorrect+' correct of '+profile.totalQuestions+' total questions</div></div>';
-    html += '      <button class="btn btn-ghost btn-sm" id="viewStatsBtn">View statistics →</button>';
-    html += '    </div>';
-    html += '  </div>';
-  }
-
-  html += '  <div class="section-title">Quick Start</div>';
-  html += '  <div class="quickpick" id="quickPick">';
-  CLEFS.forEach(function(c){
-    html += '<button class="pill" data-clef="'+c.id+'">'+c.name+'</button>';
-  });
-  html += '  </div>';
-
-  html += '</div>';
-  document.getElementById("app").innerHTML = html;
-
-  document.getElementById("startTrainingBtn").addEventListener("click", function(){ goTo("setup"); });
-  document.getElementById("goPracticeBtn").addEventListener("click", function(){ goTo("practice"); });
-  var vs = document.getElementById("viewStatsBtn"); if(vs) vs.addEventListener("click", function(){ goTo("stats"); });
-  Array.prototype.forEach.call(document.querySelectorAll("#quickPick .pill"), function(p){
-    p.addEventListener("click", function(){
-      state.setup.clef = p.getAttribute("data-clef");
-      goTo("setup");
+    qz.wrong++;
+    qz.streak = 0;
+    var givenObj = cq.options.find(function(o){ return o.id === givenId; });
+    qz.mistakes.push({
+      prompt: cq.answerLabel,
+      given: givenObj ? givenObj.main : givenId,
+      expected: cq.answerLabel
     });
-  });
-}
-function statCard(label, value, sub){
-  return '<div class="stat-card"><div class="stat-label">'+label+'</div><div class="stat-value">'+value+'</div><div class="stat-sub">'+sub+'</div></div>';
-}
-
-/* ============================================================
-   RENDER: SETUP
-   ============================================================ */
-function renderSetup(){
-  var s = state.setup;
-  var html = '<div class="page">';
-  html += '  <div class="eyebrow">Configure session</div>';
-  html += '  <h1 class="h-title">Training setup</h1>';
-  html += '  <p class="h-sub">Choose your clef, difficulty, and mode before you begin.</p>';
-
-  html += '  <div class="setup-grid">';
-  html += optBlock("Clef", "clef", CLEFS, s.clef);
-  html += optBlock("Difficulty", "difficulty", DIFFICULTIES, s.difficulty);
-  html += optBlock("Mode", "mode", MODES, s.mode);
-  html += '    <div>';
-  html += '      <div class="setup-block-title">Questions</div>';
-  html += '      <div class="opt-grid">';
-  QCOUNTS.forEach(function(n){
-    html += '<button class="opt'+(s.count===n?" selected":"")+'" data-field="count" data-value="'+n+'"><div class="opt-title">'+n+'</div><div class="opt-desc">questions</div></button>';
-  });
-  html += '      </div>';
-  html += '    </div>';
-  html += '  </div>';
-
-  html += '  <div class="setup-footer">';
-  html += '    <div class="setup-summary">'+setupSummary(s)+'</div>';
-  html += '    <button class="btn btn-primary" id="beginBtn">Begin Session</button>';
-  html += '  </div>';
-  html += '</div>';
-  document.getElementById("app").innerHTML = html;
-
-  Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(b){
-    b.addEventListener("click", function(){
-      var field = b.getAttribute("data-field");
-      var val = b.getAttribute("data-value");
-      state.setup[field] = field==="count" ? parseInt(val,10) : val;
-      renderSetup();
-    });
-  });
-  document.getElementById("beginBtn").addEventListener("click", function(){
-    startSession(Object.assign({}, state.setup));
-  });
-}
-function optBlock(title, field, items, selected){
-  var html = '<div><div class="setup-block-title">'+title+'</div><div class="opt-grid">';
-  items.forEach(function(it){
-    html += '<button class="opt'+(selected===it.id?" selected":"")+'" data-field="'+field+'" data-value="'+it.id+'"><div class="opt-title">'+it.name+'</div><div class="opt-desc">'+it.desc+'</div></button>';
-  });
-  html += '</div></div>';
-  return html;
-}
-function setupSummary(s){
-  var clef = CLEFS.find(function(c){return c.id===s.clef;}).name;
-  var diff = DIFFICULTIES.find(function(d){return d.id===s.difficulty;}).name;
-  var mode = MODES.find(function(m){return m.id===s.mode;}).name;
-  var qtext = s.mode==="speed" ? "60 seconds" : s.count+" questions";
-  return '<b>'+clef+'</b> · <b>'+diff+'</b> · <b>'+mode+'</b> · '+qtext;
-}
-
-/* ============================================================
-   RENDER: QUIZ
-   ============================================================ */
-function renderQuiz(){
-  var q = state.quiz;
-  var clefName = q.currentNote.clef === "treble" ? "Treble Clef" : "Bass Clef";
-  var modeName = MODES.find(function(m){return m.id===q.cfg.mode;}).name;
-  var progressPct = q.displayTotal ? Math.min(100, Math.round((q.index/q.displayTotal)*100)) : 0;
-  var counter = q.displayTotal ? String(q.index+1).padStart(2,"0")+" / "+String(q.displayTotal).padStart(2,"0") : "Q"+(q.index+1);
-
-  var html = '<div class="page">';
-  html += '  <div class="quiz-topbar">';
-  html += '    <div class="quiz-meta"><b>TRAINING</b> · '+clefName+' · '+modeName+'</div>';
-  html += '    <div class="quiz-meta">';
-  if(q.cfg.mode==="speed") html += '<span class="quiz-timer" id="quizTimer">'+q.timeLeft+'s</span>';
-  else html += '<b>'+counter+'</b>';
-  html += '    </div>';
-  html += '  </div>';
-  if(q.cfg.mode!=="speed") html += '  <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:'+progressPct+'%"></div></div>';
-
-  html += '  <div class="staff-stage">';
-  html += '    <div class="staff-holder" id="staffHolder"></div>';
-  html += '    <div class="staff-question">What note is this?</div>';
-  html += '  </div>';
-
-  html += '  <div class="answer-grid" id="answerGrid">';
-  LETTERS.forEach(function(l){
-    html += '<button class="answer-btn" data-letter="'+l+'">'+SOLFEGE[l]+'</button>';
-  });
-  html += '  </div>';
-  html += '  <div class="feedback-line" id="feedbackLine"></div>';
-
-  if(q.cfg.mode==="perfect"){
-    html += '  <div class="lives-row">'+lifeDots(q.lives)+'</div>';
+    sfxErrorTone();
   }
 
-  html += '  <div class="quiz-footer-stats">';
-  html += qfs("Score", q.score);
-  html += qfs("Accuracy", (q.correct+q.wrong) ? Math.round((q.correct/(q.correct+q.wrong))*100)+"%" : "—");
-  html += qfs("Streak", q.streak);
-  html += qfs("XP", "+"+q.score);
-  html += '  </div>';
-  html += '</div>';
+  qz.score += gained;
+  profile.xp += gained;
+  qz.responses.push({ correct: isCorrect, ms: ms });
 
-  document.getElementById("app").innerHTML = html;
+  /* Visual Reveal & Highlight */
+  highlightPianoMidis(cq.midis, 950);
+  if(qz.kind === "ear"){
+    var mBox = document.getElementById("earMysteryBox");
+    var revStaff = document.getElementById("quizRevealStaff");
+    if(mBox && revStaff){
+      mBox.style.display = "none";
+      revStaff.style.display = "flex";
+      renderNotation(revStaff, cq.clef, cq.keys, { width: 290, height: 145 });
+    }
+  }
 
-  renderStaff(document.getElementById("staffHolder"), q.currentNote.clef, q.currentNote.letter, q.currentNote.octave, {width: window.innerWidth<500?260:320, height:170});
-
-  Array.prototype.forEach.call(document.querySelectorAll("#answerGrid .answer-btn"), function(b){
-    b.addEventListener("click", function(){ submitAnswer(b.getAttribute("data-letter")); });
-  });
-}
-function lifeDots(n){
-  var out = "";
-  for(var i=0;i<1;i++) out += '<span class="life-dot'+(n<=0?" spent":"")+'"></span>';
-  return out;
-}
-function qfs(label, val){
-  return '<div class="qfs-item"><div class="qfs-val">'+val+'</div><div class="qfs-lab">'+label+'</div></div>';
-}
-function renderQuizFeedback(isCorrect, correctLetter){
-  var fb = document.getElementById("feedbackLine");
-  var grid = document.getElementById("answerGrid");
+  var fb = document.getElementById("quizFeedback");
   if(fb){
-    fb.textContent = isCorrect ? "CORRECT" : "INCORRECT — it was "+SOLFEGE[correctLetter];
-    fb.className = "feedback-line "+(isCorrect?"correct":"incorrect");
+    fb.className = "feedback-banner " + (isCorrect ? "correct" : "incorrect");
+    fb.textContent = isCorrect ? ("✓ Chính xác! " + cq.answerLabel) : ("✗ Chưa đúng — Đáp án là: " + cq.answerLabel);
   }
-  if(grid){
-    Array.prototype.forEach.call(grid.querySelectorAll(".answer-btn"), function(b){
-      b.setAttribute("disabled","true");
-      var l = b.getAttribute("data-letter");
-      if(l === correctLetter) b.classList.add("correct");
-      else if(!isCorrect) b.classList.add("dim");
-    });
-  }
-  var qfsEls = document.querySelectorAll(".qfs-item .qfs-val");
-  if(qfsEls.length){
-    var q = state.quiz;
-    qfsEls[0].textContent = q.score;
-    qfsEls[1].textContent = (q.correct+q.wrong) ? Math.round((q.correct/(q.correct+q.wrong))*100)+"%" : "—";
-    qfsEls[2].textContent = q.streak;
-    qfsEls[3].textContent = "+"+q.score;
-  }
-  var lr = document.querySelector(".lives-row");
-  if(lr && state.quiz.cfg.mode==="perfect") lr.innerHTML = lifeDots(state.quiz.lives);
+  Array.prototype.forEach.call(document.querySelectorAll("#quizAnswerGrid .ans-btn"), function(b){
+    var id = b.getAttribute("data-ans");
+    if(id === cq.answerId) b.classList.add("correct");
+    else if(id === givenId && !isCorrect) b.classList.add("incorrect");
+    else b.classList.add("dim");
+  });
+
+  var scEl = document.getElementById("qScoreVal");
+  var stEl = document.getElementById("qStreakVal");
+  if(scEl) scEl.textContent = qz.score;
+  if(stEl) stEl.textContent = qz.streak;
+  renderNav();
+
+  var shouldEnd = (qz.cfg.mode === "perfect" && !isCorrect) || (qz.cfg.mode !== "speed" && (qz.index + 1) >= qz.total);
+  setTimeout(function(){
+    if(!state.quiz) return;
+    qz.index++;
+    if(shouldEnd) finishQuizSession();
+    else { advanceQuestion(); renderQuiz(); }
+  }, isCorrect ? 850 : 1350);
 }
 
-/* ============================================================
-   RENDER: RESULTS
-   ============================================================ */
-function renderResults(){
-  var s = state.lastSession;
-  var q = state.lastQuiz;
-  var html = '<div class="page">';
-  html += '  <div class="results-hero">';
-  html += '    <div class="eyebrow">SESSION COMPLETE</div>';
-  html += '    <div class="results-big">'+s.score+'<span style="font-size:16px;color:var(--text-2);font-weight:500;"> pts</span></div>';
-  var tagText = s.accuracy===100 ? "NO MISTAKES" : (s.score>=profile.bestScore && s.score>0 ? "NEW PERSONAL BEST" : s.accuracy+"% accuracy");
-  html += '    <span class="results-tag '+(s.accuracy===100||s.score>=profile.bestScore?"win":"mid")+'">'+tagText+'</span>';
-  html += '  </div>';
-
-  html += '  <div class="grid-stats">';
-  html += statCard("Correct", s.correct+" / "+s.questions, "answers");
-  html += statCard("Accuracy", s.accuracy+"%", "this session");
-  html += statCard("Best Streak", s.bestStreak, "consecutive correct");
-  html += statCard("Avg Response", (s.avgResponseMs/1000).toFixed(1)+"s", "per question");
-  html += '  </div>';
-
-  if(q && q.mistakes.length){
-    html += '  <div class="section-title">Review Mistakes</div>';
-    html += '  <div class="mistakes-list">';
-    q.mistakes.forEach(function(m){
-      html += '<div class="mistake-row"><span>'+m.note.toUpperCase()+' · '+(m.clef==="treble"?"Treble":"Bass")+'</span><span>You answered <span class="wrong">'+m.given+'</span> — correct was <span class="right">'+m.expected+'</span></span></div>';
-    });
-    html += '  </div>';
+function finishQuizSession(){
+  var qz = state.quiz;
+  if(!qz) return;
+  if(qz.timerHandle) clearInterval(qz.timerHandle);
+  profile.bestScore = Math.max(profile.bestScore, qz.score);
+  if(qz.kind === "sight"){
+    if(qz.trebleUsed > 0) profile.trebleSessions++;
+    if(qz.bassUsed > 0) profile.bassSessions++;
+  } else {
+    profile.earSessions++;
   }
 
-  html += '  <div class="setup-footer" style="border-top:none;padding-top:0;margin-top:var(--sp-8);">';
-  html += '    <div></div>';
-  html += '    <div style="display:flex;gap:12px;">';
-  html += '      <button class="btn btn-secondary" id="backHomeBtn">Back Home</button>';
-  html += '      <button class="btn btn-primary" id="tryAgainBtn">Try Again</button>';
+  var avgMs = qz.responses.length ? Math.round(qz.responses.reduce(function(a,r){ return a + r.ms; }, 0) / qz.responses.length) : 0;
+  var acc = qz.index ? Math.round((qz.correct / qz.index) * 100) : 0;
+
+  var summary = {
+    date: new Date().toISOString(),
+    kind: qz.kind,
+    label: qz.kind === "ear" ? EAR_TYPES.find(function(e){ return e.id === qz.cfg.earType; }).name : ("Đọc " + qz.cfg.clef),
+    difficulty: qz.cfg.difficulty,
+    questions: qz.index,
+    correct: qz.correct,
+    accuracy: acc,
+    score: qz.score,
+    bestStreak: qz.bestStreak,
+    avgMs: avgMs,
+    mistakes: qz.mistakes
+  };
+  profile.sessions.unshift(summary);
+  if(profile.sessions.length > 50) profile.sessions.length = 50;
+
+  checkAchievements({ perfect: qz.wrong === 0, total: qz.index });
+  saveAll();
+
+  state.lastResult = summary;
+  state.quiz = null;
+  state.route = "results";
+  playChordMidis([60, 64, 67, 72], true);
+  render();
+}
+
+function renderResults(){
+  var r = state.lastResult;
+  if(!r){ goTo("home"); return; }
+  var html = '<div class="deck">';
+  html += '  <div class="deck-header">';
+  html += '    <div>';
+  html += '      <div class="eyebrow">Hoàn Tất Phiên Luyện · ' + r.label + '</div>';
+  html += '      <h1 class="h-serif">Tổng kết kết quả: ' + r.score + ' điểm</h1>';
+  html += '    </div>';
+  html += '    <div style="display:flex;gap:8px;">';
+  html += '      <button class="btn btn-secondary" id="btnResHome">Về Sảnh Đàn</button>';
+  html += '      <button class="btn btn-primary" id="btnResRetry">Luyện Lại Phiên Này →</button>';
   html += '    </div>';
   html += '  </div>';
-  html += '</div>';
-  document.getElementById("app").innerHTML = html;
 
-  document.getElementById("backHomeBtn").addEventListener("click", function(){ goTo("home"); });
-  document.getElementById("tryAgainBtn").addEventListener("click", function(){ startSession(Object.assign({}, state.setup)); });
-}
+  html += '  <div class="deck-body">';
+  html += '    <div class="stats-row">';
+  html += '      <div class="stat-box"><div class="stat-label">Câu Đúng</div><div class="stat-val">'+r.correct+' / '+r.questions+'</div><div class="stat-sub">tổng số câu đã trả lời</div></div>';
+  html += '      <div class="stat-box"><div class="stat-label">Độ Chính Xác</div><div class="stat-val">'+r.accuracy+'%</div><div class="stat-sub">'+(r.accuracy===100?"Tuyệt đối không sai!":"Tỷ lệ phiên này")+'</div></div>';
+  html += '      <div class="stat-box"><div class="stat-label">Chuỗi Cao Nhất</div><div class="stat-val">'+r.bestStreak+'</div><div class="stat-sub">câu đúng liên tiếp</div></div>';
+  html += '      <div class="stat-box"><div class="stat-label">Phản Xạ TB</div><div class="stat-val">'+(r.avgMs/1000).toFixed(1)+'s</div><div class="stat-sub">mỗi câu hỏi</div></div>';
+  html += '    </div>';
 
-/* ============================================================
-   RENDER: STATISTICS
-   ============================================================ */
-function renderStats(){
-  var html = '<div class="page">';
-  html += '  <div class="eyebrow">Analytics</div>';
-  html += '  <h1 class="h-title">Statistics</h1>';
-
-  if(profile.totalQuestions === 0){
-    html += '  <div style="margin-top:32px;" class="empty-state"><div class="h4">No training history yet</div>Complete your first session to start building statistics.</div>';
-    html += '</div>';
-    document.getElementById("app").innerHTML = html;
-    return;
-  }
-
-  var acc = Math.round((profile.totalCorrect/profile.totalQuestions)*100);
-  var avgResp = profile.totalQuestions ? Math.round(profile.sumResponseMs/profile.totalQuestions) : 0;
-
-  html += '  <div class="grid-stats" style="margin-top:32px;">';
-  html += statCard("Total Questions", profile.totalQuestions, profile.totalCorrect+" correct");
-  html += statCard("Accuracy", acc+"%", "all time");
-  html += statCard("Best Streak", profile.bestStreak, "consecutive correct");
-  html += statCard("Total XP", profile.xp, "level "+xpProgress(profile.xp).level);
-  html += '  </div>';
-
-  html += '  <div class="section-title">By Clef</div>';
-  html += '  <div class="clef-split">';
-  html += clefCard("Treble", profile.trebleCorrect, profile.trebleTotal, profile.trebleSessions);
-  html += clefCard("Bass", profile.bassCorrect, profile.bassTotal, profile.bassSessions);
-  html += '  </div>';
-
-  html += '  <div class="section-title">Note Performance</div>';
-  html += '  <div class="card">';
-  LETTERS.forEach(function(l){
-    var ns = profile.noteStats[l] || {correct:0,total:0};
-    var pct = ns.total ? Math.round((ns.correct/ns.total)*100) : 0;
-    html += '<div class="note-bar-row"><span class="note-bar-letter">'+SOLFEGE[l]+'</span><div class="note-bar-track"><div class="note-bar-fill" style="width:'+pct+'%"></div></div><span class="note-bar-pct">'+(ns.total?pct+"%":"—")+'</span></div>';
-  });
-  html += '  </div>';
-
-  html += '  <div class="section-title">Response Time</div>';
-  html += '  <div class="grid-stats">';
-  html += statCard("Average", (avgResp/1000).toFixed(1)+"s", "per question");
-  html += statCard("Fastest", profile.fastestMs!==null ? (profile.fastestMs/1000).toFixed(1)+"s" : "—", "personal best");
-  html += statCard("Slowest", profile.slowestMs!==null ? (profile.slowestMs/1000).toFixed(1)+"s" : "—", "personal worst");
-  html += statCard("Sessions", profile.sessions.length, "recorded");
-  html += '  </div>';
-
-  html += '  <div class="section-title">Session History</div>';
-  if(profile.sessions.length===0){
-    html += '  <div class="empty-state"><div class="h4">No sessions recorded</div>Session history will appear here.</div>';
-  } else {
-    html += '  <div class="tablewrap"><table class="session-table"><thead><tr><th>Date</th><th>Clef</th><th>Difficulty</th><th>Mode</th><th>Q</th><th>Accuracy</th><th>Score</th></tr></thead><tbody>';
-    profile.sessions.slice(0,20).forEach(function(s){
-      var d = new Date(s.date);
-      var dateStr = (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
-      html += '<tr><td>'+dateStr+'</td><td>'+capitalize(s.clef)+'</td><td>'+capitalize(s.difficulty)+'</td><td>'+capitalize(s.mode)+'</td><td>'+s.questions+'</td><td class="acc-tag" style="color:'+(s.accuracy>=90?"var(--success)":s.accuracy>=60?"var(--text)":"var(--error)")+'">'+s.accuracy+'%</td><td>'+s.score+'</td></tr>';
+  if(r.mistakes.length){
+    html += '    <div class="card">';
+    html += '      <div class="opt-group-label">Các câu cần lưu ý (hiển thị tối đa 5 câu gần nhất)</div>';
+    r.mistakes.slice(0, 5).forEach(function(m){
+      html += '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:12.5px;">';
+      html += '  <span>Đáp án chuẩn: <b style="color:var(--success)">'+m.expected+'</b></span>';
+      html += '  <span>Bạn đã chọn: <span style="color:var(--error)">'+m.given+'</span></span>';
+      html += '</div>';
     });
-    html += '  </tbody></table></div>';
+    html += '    </div>';
+  } else {
+    html += '    <div class="card" style="text-align:center;padding:28px;">';
+    html += '      <div style="font-family:var(--font-serif);font-size:26px;color:var(--accent-text);">✦ Biểu diễn xuất sắc — Không một lỗi sai!</div>';
+    html += '      <p style="font-size:13px;color:var(--text-2);margin-top:6px;">Hãy thử nâng độ khó hoặc chuyển sang chế độ Màu Sắc Hợp Âm để thử thách đôi tai.</p>';
+    html += '    </div>';
   }
+  html += '  </div>';
 
+  html += '  <div class="deck-footer">';
+  html += '    <span class="page-indicator">Điểm kinh nghiệm đã được lưu tự động vào Hồ Sơ của bạn.</span>';
+  html += '    <button class="btn btn-ghost btn-sm" id="btnResStats">Xem Thống Kê Chi Tiết →</button>';
+  html += '  </div>';
   html += '</div>';
+
   document.getElementById("app").innerHTML = html;
-}
-function clefCard(name, correct, total, sessions){
-  var pct = total ? Math.round((correct/total)*100) : 0;
-  return '<div class="card"><div class="stat-label">'+name+'</div><div class="stat-value">'+(total?pct+"%":"—")+'</div><div class="stat-sub">'+correct+' / '+total+' correct · '+sessions+' sessions</div></div>';
-}
-function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
-
-/* ============================================================
-   RENDER: ACHIEVEMENTS
-   ============================================================ */
-function renderAchievements(){
-  var html = '<div class="page">';
-  html += '  <div class="eyebrow">Progression</div>';
-  html += '  <h1 class="h-title">Achievements</h1>';
-  var unlockedCount = Object.keys(profile.achievements).length;
-  html += '  <p class="h-sub">'+unlockedCount+' of '+ACHIEVEMENTS_DEF.length+' unlocked.</p>';
-
-  if(unlockedCount===0){
-    html += '  <div style="margin-top:28px;" class="empty-state"><div class="h4">No achievements yet</div>Your achievement journey starts with your first note.</div>';
-  }
-
-  html += '  <div class="ach-grid" style="margin-top:28px;">';
-  ACHIEVEMENTS_DEF.forEach(function(a){
-    var unlocked = profile.achievements[a.id];
-    html += '<div class="ach-card'+(unlocked?"":" locked")+'">';
-    html += '  <div class="ach-badge">'+a.code+'</div>';
-    html += '  <div><div class="ach-title">'+a.title+'</div><div class="ach-desc">'+a.desc+'</div>';
-    if(unlocked) html += '<div class="ach-date">Unlocked '+new Date(unlocked).toLocaleDateString()+'</div>';
-    html += '  </div></div>';
+  document.getElementById("btnResHome").addEventListener("click", function(){ goTo("home"); });
+  document.getElementById("btnResStats").addEventListener("click", function(){ goTo("profile"); });
+  document.getElementById("btnResRetry").addEventListener("click", function(){
+    if(r.kind === "ear") startQuizSession("ear", Object.assign({}, state.earSetup));
+    else startQuizSession("sight", Object.assign({}, state.sightSetup));
   });
-  html += '  </div>';
-  html += '</div>';
-  document.getElementById("app").innerHTML = html;
 }
 
 /* ============================================================
-   RENDER: PRACTICE
+   PAGE 4: MUSIC THEORY DECK (5 Paginated Interactive Slides!)
    ============================================================ */
-var practiceState = { clef:"treble", difficulty:"normal", count:20, sheet:null };
-function renderPractice(){
-  var html = '<div class="page">';
-  html += '  <div class="eyebrow">Print workflow</div>';
-  html += '  <h1 class="h-title">Practice sheet generator</h1>';
-  html += '  <p class="h-sub">Generate a printable worksheet with an answer key.</p>';
+var THEORY_TITLES = [
+  "01 · Khuông Nhạc & Khóa Sol / Khóa Fa",
+  "02 · Bản Đồ 7 Nốt Tự Nhiên (Bấm Để Nghe)",
+  "03 · Thư Viện Hợp Âm Cổ Điển Tương Tác",
+  "04 · Trường Độ, Nhịp & Dấu Hóa",
+  "05 · Phương Pháp Luyện Đọc & Luyện Cảm Âm"
+];
 
-  html += '  <div class="practice-controls" style="margin-top:28px;">';
-  html += fieldSelect("pClef","Clef",[["treble","Treble"],["bass","Bass"],["both","Both"]],practiceState.clef);
-  html += fieldSelect("pDiff","Difficulty",DIFFICULTIES.map(function(d){return [d.id,d.name];}),practiceState.difficulty);
-  html += fieldSelect("pCount","Questions",[["10","10"],["20","20"],["30","30"],["50","50"],["100","100"]],practiceState.count);
-  html += '    <button class="btn btn-primary" id="generateBtn">Generate Sheet</button>';
-  if(practiceState.sheet) html += '    <button class="btn btn-secondary" id="printBtn">Print / Save PDF</button>';
+function renderTheory(){
+  var p = state.theoryPage;
+  var html = '<div class="deck">';
+  html += '  <div class="deck-header">';
+  html += '    <div>';
+  html += '      <div class="eyebrow"> Thư Viện Nhạc Lý Bấm Trang · Trang '+(p+1)+' / 5</div>';
+  html += '      <h1 class="h-serif">' + THEORY_TITLES[p] + '</h1>';
+  html += '    </div>';
+  html += buildPagerHTML(p, 5, "th");
   html += '  </div>';
 
-  html += '  <div id="sheetHost"></div>';
+  html += '  <div class="deck-body" id="theorySlideBody"></div>';
+
+  html += '  <div class="deck-footer">';
+  html += '    <span class="page-indicator">Dùng nút Trang trước / Trang tiếp hoặc phím mũi tên ◀ ▶ để lật trang nhạc lý.</span>';
+  html += '    <button class="btn btn-primary btn-sm" id="btnTheoryToEar">Thực hành Luyện Tai →</button>';
+  html += '  </div>';
   html += '</div>';
+
+  document.getElementById("app").innerHTML = html;
+  bindPager("th", p, 5, function(np){ state.theoryPage = np; renderTheory(); });
+  document.getElementById("btnTheoryToEar").addEventListener("click", function(){ goTo("ear"); });
+
+  var body = document.getElementById("theorySlideBody");
+
+  if(p === 0){
+    body.innerHTML = ''
+      + '<div class="setup-cols">'
+      + '  <div class="card">'
+      + '    <div class="opt-group-label">Khóa Sol · Treble Clef (Tay Phải)</div>'
+      + '    <p style="font-size:12.5px;color:var(--text-2);">Vòng xoắn của khóa Sol ôm lấy <b>dòng kẻ thứ 2</b> từ dưới lên — định vị đó là nốt <b>Sol (G4)</b>. Dùng cho quãng trung và cao.</p>'
+      + '    <div id="thClefTreble" style="min-height:135px;display:flex;justify-content:center;margin-top:8px;cursor:pointer;" title="Bấm để nghe nốt G4"></div>'
+      + '    <button class="btn btn-secondary btn-sm" id="btnPlayG4">♫ Nghe nốt neo G4 (Sol)</button>'
+      + '  </div>'
+      + '  <div class="card">'
+      + '    <div class="opt-group-label">Khóa Fa · Bass Clef (Tay Trái)</div>'
+      + '    <p style="font-size:12.5px;color:var(--text-2);">Hai dấu chấm của khóa Fa kẹp lấy <b>dòng kẻ thứ 4</b> từ dưới lên — định vị đó là nốt <b>Fa (F3)</b>. Dùng cho âm trầm ấm áp.</p>'
+      + '    <div id="thClefBass" style="min-height:135px;display:flex;justify-content:center;margin-top:8px;cursor:pointer;" title="Bấm để nghe nốt F3"></div>'
+      + '    <button class="btn btn-secondary btn-sm" id="btnPlayF3">♫ Nghe nốt neo F3 (Fa)</button>'
+      + '  </div>'
+      + '</div>';
+    renderNotation(document.getElementById("thClefTreble"), "treble", ["g/4"], { width: 320, height: 135 });
+    renderNotation(document.getElementById("thClefBass"), "bass", ["f/3"], { width: 320, height: 135 });
+    document.getElementById("btnPlayG4").addEventListener("click", function(){ playPianoMidi(67, 0, 1.3, 0.25); });
+    document.getElementById("btnPlayF3").addEventListener("click", function(){ playPianoMidi(53, 0, 1.4, 0.26); });
+  }
+  else if(p === 1){
+    var c = state.theoryClef;
+    var oct = c === "treble" ? 4 : 3;
+    body.innerHTML = ''
+      + '<div style="display:flex;justify-content:space-between;align-items:center;">'
+      + '  <span style="font-size:13px;color:var(--text-2);">Bấm vào bất kỳ thẻ nốt nào bên dưới để nghe tiếng Piano thật và xem vị trí trên khuông:</span>'
+      + '  <div style="display:flex;gap:6px;">'
+      + '    <button class="btn '+(c==="treble"?"btn-primary":"btn-secondary")+' btn-sm" id="thSwitchTreble">Khóa Sol (C4–B4)</button>'
+      + '    <button class="btn '+(c==="bass"?"btn-primary":"btn-secondary")+' btn-sm" id="thSwitchBass">Khóa Fa (C3–B3)</button>'
+      + '  </div>'
+      + '</div>'
+      + '<div class="note-cards-7" id="thNoteCards"></div>';
+
+    var grid = document.getElementById("thNoteCards");
+    LETTERS.forEach(function(l){
+      var midi = midiFromLetterOct(l, oct, 0);
+      var card = document.createElement("div");
+      card.className = "note-card-interactive";
+      card.innerHTML = '<div class="nc-staff" style="min-height:118px;"></div>'
+        + '<div style="font-family:var(--font-serif);font-size:20px;font-weight:700;">'+SOLFEGE[l]+'</div>'
+        + '<div style="font-size:11.5px;color:var(--accent-text);font-weight:600;">'+l+oct+' · ♫ Nghe</div>';
+      card.addEventListener("click", function(){
+        playPianoMidi(midi, 0, 1.3, 0.25);
+        Array.prototype.forEach.call(grid.children, function(ch){ ch.classList.remove("active"); });
+        card.classList.add("active");
+      });
+      grid.appendChild(card);
+      renderNotation(card.querySelector(".nc-staff"), c, [l.toLowerCase()+"/"+oct], { width: 135, height: 118 });
+    });
+
+    document.getElementById("thSwitchTreble").addEventListener("click", function(){ state.theoryClef = "treble"; renderTheory(); });
+    document.getElementById("thSwitchBass").addEventListener("click", function(){ state.theoryClef = "bass"; renderTheory(); });
+  }
+  else if(p === 2){
+    var sel = NAMED_CHORDS[state.selectedChordIdx] || NAMED_CHORDS[0];
+    var qDef = CHORD_QUALITIES.find(function(q){ return q.id === sel.quality; });
+    var midis = qDef.intervals.map(function(iv){ return sel.root + iv; });
+
+    var chHtml = '<div class="studio-split">';
+    chHtml += '  <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">';
+    chHtml += '    <div>';
+    chHtml += '      <div class="eyebrow">Chi Tiết Hợp Âm Đang Chọn</div>';
+    chHtml += '      <div style="font-family:var(--font-serif);font-size:26px;font-weight:700;margin-top:2px;">'+sel.vi+' ('+sel.label+')</div>';
+    chHtml += '      <div style="font-size:12.5px;color:var(--text-2);margin-top:3px;">Tính chất: <b>'+qDef.name+'</b> — '+qDef.mood+'</div>';
+    chHtml += '    </div>';
+    chHtml += '    <div id="thChordStaff" style="display:flex;justify-content:center;min-height:130px;"></div>';
+    chHtml += '    <div style="display:flex;gap:8px;">';
+    chHtml += '      <button class="btn btn-primary btn-sm" id="btnThChordBlock">♫ Đánh Chập (Block)</button>';
+    chHtml += '      <button class="btn btn-secondary btn-sm" id="btnThChordArp">♪ Đánh Rải (Arpeggio)</button>';
+    chHtml += '    </div>';
+    chHtml += '  </div>';
+
+    chHtml += '  <div class="chord-grid">';
+    NAMED_CHORDS.slice(0, 8).forEach(function(c, idx){
+      chHtml += '<button class="chord-btn '+(idx===state.selectedChordIdx?"active":"")+'" data-cidx="'+idx+'"><strong>'+c.label+'</strong><span>'+c.vi+'</span></button>';
+    });
+    chHtml += '  </div>';
+    chHtml += '</div>';
+    chHtml += buildPianoHTML("Các phím sáng vàng biểu thị cấu tạo nốt của hợp âm " + sel.label);
+
+    body.innerHTML = chHtml;
+    renderNotation(document.getElementById("thChordStaff"), "treble", sel.keys, { width: 270, height: 130 });
+    bindPianoEvents();
+    highlightPianoMidis(midis, 0);
+
+    document.getElementById("btnThChordBlock").addEventListener("click", function(){ playChordMidis(midis, false); highlightPianoMidis(midis, 0); });
+    document.getElementById("btnThChordArp").addEventListener("click", function(){ playChordMidis(midis, true); highlightPianoMidis(midis, 0); });
+    Array.prototype.forEach.call(body.querySelectorAll(".chord-btn"), function(b){
+      b.addEventListener("click", function(){
+        state.selectedChordIdx = parseInt(b.getAttribute("data-cidx"), 10);
+        var chosen = NAMED_CHORDS[state.selectedChordIdx];
+        var qd = CHORD_QUALITIES.find(function(q){ return q.id === chosen.quality; });
+        playChordMidis(qd.intervals.map(function(iv){ return chosen.root + iv; }), false);
+        renderTheory();
+      });
+    });
+  }
+  else if(p === 3){
+    body.innerHTML = ''
+      + '<div class="ach-grid">'
+      + '  <div class="card"><div class="opt-group-label">Trường Độ Nốt</div><div class="h-serif" style="font-size:22px;">Tròn · Trắng · Đen · Móc</div><p style="font-size:12.5px;color:var(--text-2);margin-top:6px;">Nốt Tròn = 4 phách · Nốt Trắng = 2 phách · Nốt Đen = 1 phách · Nốt Móc đơn = 1/2 phách trong nhịp 4/4.</p></div>'
+      + '  <div class="card"><div class="opt-group-label">Số Chỉ Nhịp</div><div class="h-serif" style="font-size:22px;">4/4 · 3/4 · 6/8</div><p style="font-size:12.5px;color:var(--text-2);margin-top:6px;">4/4 cân đối trang nghiêm; 3/4 uyển chuyển kiểu Valse cổ điển; 6/8 bồng bềnh du dương.</p></div>'
+      + '  <div class="card"><div class="opt-group-label">Dấu Hóa (♯ · ♭ · ♮)</div><div class="h-serif" style="font-size:22px;">Thăng · Giáng · Bình</div><p style="font-size:12.5px;color:var(--text-2);margin-top:6px;">Dấu Thăng (♯) tăng nửa cung (lên phím đen bên phải); Dấu Giáng (♭) hạ nửa cung; Dấu Bình (♮) trả về nốt tự nhiên.</p></div>'
+      + '</div>';
+  }
+  else {
+    body.innerHTML = ''
+      + '<div class="setup-cols">'
+      + '  <div class="card">'
+      + '    <div class="opt-group-label">Chiến Lược Đọc Khuông Nhanh</div>'
+      + '    <p style="font-size:13px;color:var(--text-2);line-height:1.65;">1. <b>Nhớ nốt neo</b> thay vì đếm từng dòng: C4 (1 dòng phụ dưới khóa Sol), G4 (dòng 2 khóa Sol), F3 (dòng 4 khóa Fa).<br/>2. <b>Đọc theo quãng</b>: nốt đi từ dòng sang dòng kế tiếp là nhảy bậc 3 (ví dụ Đô → Mi → Sol — chính là cấu tạo hợp âm!).<br/>3. Vừa đọc vừa gõ lên phím đàn để kết nối mắt và cơ tay.</p>'
+      + '  </div>'
+      + '  <div class="card">'
+      + '    <div class="opt-group-label">Bí Quyết Luyện Cảm Âm & Hợp Âm</div>'
+      + '    <p style="font-size:13px;color:var(--text-2);line-height:1.65;">1. Khi đoán nốt đơn, hãy bấm nút <b>Chuẩn Đô (C4)</b> rồi hát thầm bậc đi lên (Đô–Rê–Mi...) để tìm quãng.<br/>2. Khi đoán hợp âm, hãy lắng nghe <b>màu sắc cảm xúc</b> trước (Trưởng = sáng rõ, Thứ = man mác buồn, Dim = kịch tính, Maj7 = mơ màng) hoặc bấm <b>Nghe rải nốt</b> để tách từng âm.</p>'
+      + '  </div>'
+      + '</div>';
+  }
+}
+
+/* ============================================================
+   PAGE 5: PAGINATED PRACTICE SHEET GENERATOR (4 items/page + Print A4)
+   ============================================================ */
+function renderPractice(){
+  var pc = state.practiceCfg;
+  if(!pc.sheet){
+    pc.sheet = generatePracticeItems(pc.clef, pc.difficulty, pc.count);
+  }
+  var perPage = 4;
+  var totalPages = Math.ceil(pc.sheet.items.length / perPage);
+  if(pc.page >= totalPages) pc.page = 0;
+  var slice = pc.sheet.items.slice(pc.page * perPage, (pc.page + 1) * perPage);
+
+  var html = '<div class="deck">';
+  html += '  <div class="deck-header">';
+  html += '    <div>';
+  html += '      <div class="eyebrow">Phiếu Bài Tập Ký Âm · Bấm Trang & In A4</div>';
+  html += '      <h1 class="h-serif">Đề luyện đọc nốt ('+pc.sheet.items.length+' câu)</h1>';
+  html += '    </div>';
+  html += '    <div style="display:flex;gap:8px;flex-wrap:wrap;">';
+  html += '      <select id="pracClef" class="btn btn-secondary btn-sm"><option value="treble" '+(pc.clef==="treble"?"selected":"")+'>Khóa Sol</option><option value="bass" '+(pc.clef==="bass"?"selected":"")+'>Khóa Fa</option><option value="both" '+(pc.clef==="both"?"selected":"")+'>Cả hai khóa</option></select>';
+  html += '      <select id="pracCount" class="btn btn-secondary btn-sm"><option value="8" '+(pc.count===8?"selected":"")+'>8 câu</option><option value="12" '+(pc.count===12?"selected":"")+'>12 câu</option><option value="20" '+(pc.count===20?"selected":"")+'>20 câu</option></select>';
+  html += '      <button class="btn btn-secondary btn-sm" id="btnRegenSheet">Đổi đề mới</button>';
+  html += '      <button class="btn btn-ghost btn-sm" id="btnToggleAns">'+(pc.showAnswers?"Ẩn đáp án":"Hiện đáp án")+'</button>';
+  html += '      <button class="btn btn-primary btn-sm" id="btnPrintSheet">In / Xuất PDF</button>';
+  html += '    </div>';
+  html += '  </div>';
+
+  html += '  <div class="deck-body">';
+  html += '    <div class="sheet-page-grid" id="pracPageGrid"></div>';
+  html += '  </div>';
+
+  html += '  <div class="deck-footer">';
+  html += '    <span class="page-indicator">Bấm vào từng ô câu hỏi để nghe tiếng Piano kiểm tra cao độ!</span>';
+  html += buildPagerHTML(pc.page, totalPages, "prac");
+  html += '  </div>';
+  html += '</div>';
+
   document.getElementById("app").innerHTML = html;
 
-  document.getElementById("generateBtn").addEventListener("click", function(){
-    practiceState.clef = document.getElementById("pClef").value;
-    practiceState.difficulty = document.getElementById("pDiff").value;
-    practiceState.count = parseInt(document.getElementById("pCount").value,10);
-    practiceState.sheet = generateSheet(practiceState.clef, practiceState.difficulty, practiceState.count);
+  var grid = document.getElementById("pracPageGrid");
+  slice.forEach(function(item, i){
+    var qNum = pc.page * perPage + i + 1;
+    var cell = document.createElement("div");
+    cell.className = "sheet-cell";
+    cell.style.cursor = "pointer";
+    cell.innerHTML = '<div><div class="eyebrow">Câu '+qNum+' · '+(item.clef==="treble"?"Khóa Sol":"Khóa Fa")+'</div>'
+      + '<div style="font-family:var(--font-serif);font-size:22px;font-weight:700;margin-top:6px;">'
+      + (pc.showAnswers ? (SOLFEGE[item.letter] + ' (' + item.letter + item.octave + ')') : 'Đáp án: _______')
+      + '</div><div style="font-size:11px;color:var(--text-3);margin-top:4px;">♫ Bấm để nghe nốt</div></div>'
+      + '<div class="sc-staff" style="width:210px;min-height:120px;"></div>';
+    cell.addEventListener("click", function(){
+      playPianoMidi(midiFromLetterOct(item.letter, item.octave, 0), 0, 1.3, 0.25);
+    });
+    grid.appendChild(cell);
+    renderNotation(cell.querySelector(".sc-staff"), item.clef, [item.letter.toLowerCase()+"/"+item.octave], { width: 210, height: 120 });
+  });
+
+  bindPager("prac", pc.page, totalPages, function(np){ pc.page = np; renderPractice(); });
+
+  document.getElementById("btnRegenSheet").addEventListener("click", function(){
+    pc.clef = document.getElementById("pracClef").value;
+    pc.count = parseInt(document.getElementById("pracCount").value, 10);
+    pc.sheet = generatePracticeItems(pc.clef, pc.difficulty, pc.count);
+    pc.page = 0;
     renderPractice();
   });
-  var pb = document.getElementById("printBtn");
-  if(pb) pb.addEventListener("click", function(){ window.print(); });
-
-  if(practiceState.sheet) renderSheet(practiceState.sheet);
-}
-function fieldSelect(id, label, opts, value){
-  var html = '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'">';
-  opts.forEach(function(o){
-    html += '<option value="'+o[0]+'"'+(String(value)===String(o[0])?" selected":"")+'>'+o[1]+'</option>';
+  document.getElementById("btnToggleAns").addEventListener("click", function(){
+    pc.showAnswers = !pc.showAnswers;
+    renderPractice();
   });
-  html += '</select></div>';
-  return html;
+  document.getElementById("btnPrintSheet").addEventListener("click", function(){
+    preparePrintableSheet(pc.sheet);
+    setTimeout(function(){ window.print(); }, 250);
+  });
 }
-function generateSheet(clef, difficulty, count){
-  var items = [];
-  var prevKey = null;
+
+function generatePracticeItems(clef, diff, count){
+  var items = [], prev = null;
   for(var i=0;i<count;i++){
-    var n = pickNote(clef, difficulty, prevKey);
-    prevKey = n.letter+n.octave;
-    items.push(n);
+    var q = pickSightNote(clef, diff, prev);
+    prev = q.id;
+    items.push({ clef: q.clef, letter: q.answerId, octave: parseInt(q.keys[0].split("/")[1], 10) });
   }
-  return { clef: clef, difficulty: difficulty, count: count, items: items, date: new Date() };
-}
-function renderSheet(sheet){
-  var host = document.getElementById("sheetHost");
-  var d = sheet.date;
-  var dateStr = d.toLocaleDateString(undefined, { year:"numeric", month:"long", day:"numeric" });
-  var html = '<div class="sheet">';
-  html += '  <div class="sheet-head"><div><div class="sheet-title">Piano Note Trainer — Practice Sheet</div><div class="sheet-meta">'+capitalize(sheet.clef)+' Clef · '+capitalize(sheet.difficulty)+' · '+sheet.count+' questions · '+dateStr+'</div></div><div class="sheet-meta">Name: ______________</div></div>';
-  html += '  <div class="sheet-grid" id="sheetGrid"></div>';
-  html += '  <div class="answer-key"><div class="section-title" style="margin-top:0;">Answer Key</div><div class="answer-key-grid" id="answerKeyGrid"></div></div>';
-  html += '</div>';
-  host.innerHTML = html;
-
-  var grid = document.getElementById("sheetGrid");
-  sheet.items.forEach(function(n, idx){
-    var itemClef = n.clef;
-    var item = document.createElement("div");
-    item.className = "sheet-item";
-    item.innerHTML = '<div class="sheet-num">Q'+(idx+1)+' · '+(itemClef==="treble"?"Treble":"Bass")+'</div><div class="sheet-staff"></div>';
-    grid.appendChild(item);
-    renderStaff(item.querySelector(".sheet-staff"), itemClef, n.letter, n.octave, {width:240,height:130});
-  });
-
-  var akHtml = "";
-  sheet.items.forEach(function(n, idx){
-    akHtml += '<div class="answer-key-item">Q'+(idx+1)+': <b>'+SOLFEGE[n.letter]+'</b></div>';
-  });
-  document.getElementById("answerKeyGrid").innerHTML = akHtml;
+  return { items: items, date: new Date() };
 }
 
+function preparePrintableSheet(sheet){
+  var area = document.getElementById("printSheetArea");
+  area.innerHTML = '<h2>Atelier Piano — Phiếu Luyện Đọc Nốt</h2><div class="print-grid" id="printGrid"></div><hr style="margin-top:20px;"/><div id="printAns" style="font-size:12px;"></div>';
+  var pg = document.getElementById("printGrid");
+  sheet.items.forEach(function(it, idx){
+    var d = document.createElement("div");
+    d.className = "print-cell";
+    d.innerHTML = '<b>Câu '+(idx+1)+'</b><div class="p-st"></div>';
+    pg.appendChild(d);
+    renderNotation(d.querySelector(".p-st"), it.clef, [it.letter.toLowerCase()+"/"+it.octave], { width: 220, height: 120 });
+  });
+  document.getElementById("printAns").innerHTML = "<b>Đáp án:</b> " + sheet.items.map(function(it, idx){ return "Câu "+(idx+1)+": "+SOLFEGE[it.letter]; }).join(" · ");
+}
 
 /* ============================================================
-   RENDER: MUSIC THEORY
+   PAGE 6: PROFILE (Paginated Stats + Achievements + History)
    ============================================================ */
-function renderTheory(){
-  var html = '<div class="page">';
-  html += '  <div class="eyebrow">Learning library</div>';
-  html += '  <h1 class="h-title">Music Theory</h1>';
-  html += '  <p class="h-sub">Học từ nền tảng: khuông nhạc → khóa nhạc → vị trí từng nốt C D E F G A B → trường độ → nhịp → dấu hóa. Mỗi ví dụ ký âm bên dưới đều được vẽ động bằng VexFlow.</p>';
-
-  html += '  <div class="theory-grid">';
-  html += '    <div class="theory-card">';
-  html += '      <div class="theory-label">01 · STAFF</div>';
-  html += '      <h3>Khuông nhạc 5 dòng</h3>';
-  html += '      <p>Cùng một vị trí trên khuông sẽ có tên nốt khác nhau tùy khóa. Hãy luôn nhìn khóa trước, sau đó mới đọc vị trí của nốt.</p>';
-  html += '      <div class="theory-staff" id="theoryStaffBase"></div>';
-  html += '      <div class="theory-list">';
-  html += '        <div class="theory-row"><div class="theory-term">5 dòng</div><div class="theory-desc">Đếm từ dưới lên: dòng 1, 2, 3, 4, 5.</div></div>';
-  html += '        <div class="theory-row"><div class="theory-term">4 khe</div><div class="theory-desc">Khe nằm giữa các dòng; cũng đếm từ dưới lên: khe 1 → khe 4.</div></div>';
-  html += '        <div class="theory-row"><div class="theory-term">Ledger lines</div><div class="theory-desc">Các dòng phụ dùng cho nốt nằm cao hơn hoặc thấp hơn khuông 5 dòng.</div></div>';
-  html += '      </div>';
-  html += '    </div>';
-
-  html += '    <div class="theory-card">';
-  html += '      <div class="theory-label">02 · CLEFS</div>';
-  html += '      <h3>Khóa Sol và khóa Fa</h3>';
-  html += '      <p>Khóa nhạc xác định “bản đồ” tên nốt trên khuông. Trainer này dùng cả treble và bass.</p>';
-  html += '      <div class="theory-staff" id="theoryStaffTreble"></div>';
-  html += '      <div class="theory-staff" id="theoryStaffBass"></div>';
-  html += '      <div class="theory-note-strip"><span class="theory-note-pill">Treble = G clef</span><span class="theory-note-pill">Bass = F clef</span><span class="theory-note-pill">Middle C = C4</span></div>';
-  html += '    </div>';
-  html += '  </div>';
-
-  html += '  <div class="theory-section-wide">';
-  html += '    <div class="section-title">03 · NOTE MAP — Vị trí C D E F G A B trên khuông</div>';
-  html += '    <div class="card">';
-  html += '      <p style="font-size:13px;color:var(--text-2);">Đây là phần quan trọng nhất để luyện đọc nốt. Chọn khóa để xem từng nốt một. Tên quốc tế C–D–E–F–G–A–B được ghép với ĐÔ–RÊ–MI–FA–SOL–LA–SI.</p>';
-  html += '      <div class="note-map-controls">';
-  html += '        <button class="note-map-tab active" data-note-clef="treble">Khóa Sol · Treble</button>';
-  html += '        <button class="note-map-tab" data-note-clef="bass">Khóa Fa · Bass</button>';
-  html += '      </div>';
-  html += '      <div class="note-map" id="noteMap"></div>';
-  html += '    </div>';
-  html += '  </div>';
-
-  html += '  <div class="theory-section-wide">';
-  html += '    <div class="section-title">04 · CÁCH ĐỌC TỪNG NỐT</div>';
-  html += '    <div class="card">';
-  html += '      <table class="theory-mini-table"><thead><tr><th>Bước</th><th>Làm gì?</th><th>Mẹo ghi nhớ</th></tr></thead><tbody>';
-  html += '        <tr><td>1</td><td>Nhìn khóa nhạc.</td><td>Khóa Sol và khóa Fa cho ra hai “bản đồ” vị trí khác nhau.</td></tr>';
-  html += '        <tr><td>2</td><td>Xác định nốt nằm trên dòng hay trong khe.</td><td>Đừng đếm từ trên xuống; hãy cố định cách đếm từ dưới lên.</td></tr>';
-  html += '        <tr><td>3</td><td>Đi từng bậc chữ cái A → B → C…</td><td>Mỗi lần lên một dòng/khe kế tiếp là sang nốt kế tiếp trong chuỗi.</td></tr>';
-  html += '        <tr><td>4</td><td>Đổi chữ cái sang tên đọc tiếng Việt.</td><td>C=ĐÔ, D=RÊ, E=MI, F=FA, G=SOL, A=LA, B=SI.</td></tr>';
-  html += '        <tr><td>5</td><td>Kiểm tra dấu hóa.</td><td>♯, ♭, ♮ có thể thay đổi cao độ thực tế của nốt.</td></tr>';
-  html += '      </tbody></table>';
-  html += '      <div class="note-map-tip"><b>Điểm neo quan trọng:</b> với khóa Sol, hãy học các vị trí quen thuộc trước; với khóa Fa, cũng học một vài vị trí neo rồi suy ra các nốt kế bên thay vì thuộc lòng toàn bộ cùng lúc.</div>';
-  html += '    </div>';
-  html += '  </div>';
-
-  html += '  <div class="section-title">05 · RHYTHM &amp; SYMBOLS</div>';
-  html += '  <div class="theory-lesson-grid">';
-  html += theoryChip('Note names','C · D · E · F · G · A · B','C = ĐÔ · D = RÊ · E = MI · F = FA · G = SOL · A = LA · B = SI.');
-  html += theoryChip('Note values','Whole · Half · Quarter · Eighth','Cho biết thời lượng tương đối của nốt trong nhịp.');
-  html += theoryChip('Rests','Các dấu lặng','Biểu thị khoảng im lặng với các giá trị thời lượng tương ứng.');
-  html += theoryChip('Time signature','4/4 · 3/4 · 2/4','Số trên cho biết số phách trong ô nhịp; số dưới xác định đơn vị phách.');
-  html += theoryChip('Key signature','♯ · ♭','Đặt cạnh khóa để xác định các cao độ được nâng/hạ mặc định.');
-  html += theoryChip('Accidentals','♯ · ♭ · ♮','Thay đổi hoặc hủy dấu hóa của nốt trong phạm vi ô nhịp theo quy tắc.');
-  html += '  </div>';
-
-  html += '  <div class="section-title">06 · READING STRATEGY</div>';
-  html += '  <div class="card">';
-  html += '    <div class="theory-list">';
-  html += '      <div class="theory-row"><div class="theory-term">1. Find the clef</div><div class="theory-desc">Xác định khóa Sol hay khóa Fa trước khi gọi tên nốt.</div></div>';
-  html += '      <div class="theory-row"><div class="theory-term">2. Find the position</div><div class="theory-desc">Xác định nốt nằm trên dòng nào, khe nào hoặc ledger line nào.</div></div>';
-  html += '      <div class="theory-row"><div class="theory-term">3. Translate</div><div class="theory-desc">Đổi C/D/E/F/G/A/B sang ĐÔ/RÊ/MI/FA/SOL/LA/SI.</div></div>';
-  html += '      <div class="theory-row"><div class="theory-term">4. Check symbols</div><div class="theory-desc">Kiểm tra key signature và accidental trước khi kết luận cao độ.</div></div>';
-  html += '    </div>';
-  html += '  </div>';
-
-  html += '</div>';
-  document.getElementById("app").innerHTML = html;
-
-  renderStaff(document.getElementById("theoryStaffBase"), "treble", "C", 5, {width:420,height:135});
-  renderStaff(document.getElementById("theoryStaffTreble"), "treble", "G", 4, {width:420,height:135});
-  renderStaff(document.getElementById("theoryStaffBass"), "bass", "F", 3, {width:420,height:135});
-  renderNoteMap("treble");
-  Array.prototype.forEach.call(document.querySelectorAll("[data-note-clef]"), function(btn){
-    btn.addEventListener("click", function(){
-      document.querySelectorAll("[data-note-clef]").forEach(function(b){b.classList.remove("active")});
-      btn.classList.add("active");
-      renderNoteMap(btn.getAttribute("data-note-clef"));
-    });
-  });
-}
-
-function renderNoteMap(clef){
-  var wrap=document.getElementById("noteMap");
-  if(!wrap) return;
-  var data = clef==="treble" ? [
-    {letter:"C",octave:4,pos:"1 ledger line below"},{letter:"D",octave:4,pos:"Below staff / space"},{letter:"E",octave:4,pos:"Line 1"},{letter:"F",octave:4,pos:"Space 1"},{letter:"G",octave:4,pos:"Line 2"},{letter:"A",octave:4,pos:"Space 2"},{letter:"B",octave:4,pos:"Line 3"}
-  ] : [
-    {letter:"C",octave:3,pos:"1 ledger line below"},{letter:"D",octave:3,pos:"Line 1"},{letter:"E",octave:3,pos:"Space 2"},{letter:"F",octave:3,pos:"Line 2"},{letter:"G",octave:3,pos:"Space 3"},{letter:"A",octave:3,pos:"Line 3"},{letter:"B",octave:3,pos:"Space 4"}
+function renderProfile(){
+  var p = state.profilePage;
+  var titles = [
+    "01 · Tổng Quan Năng Lực & Từng Nốt",
+    "02 · Lịch Sử Các Phiên Luyện Tập",
+    "03 · Phòng Trưng Bày Huy Hiệu Thành Tựu"
   ];
-  /* The octave set above is only a visual teaching range; exact staff positions are rendered by VexFlow. */
-  wrap.innerHTML='<div class="note-map-title">'+(clef==="treble"?"Khóa Sol · nhóm nốt quanh quãng C4–B4":"Khóa Fa · nhóm nốt quanh quãng C3–B3")+'</div><div class="note-map-sub">Tên vị trí bên dưới là điểm neo để học. Nốt được vẽ thật trên khuông.</div><div class="note-map-grid" id="noteMapGrid"></div>';
-  var grid=document.getElementById("noteMapGrid");
-  data.forEach(function(n){
-    var item=document.createElement("div"); item.className="note-map-item";
-    item.innerHTML='<div class="note-map-staff"></div><div class="note-map-letter">'+n.letter+'</div><div class="note-map-solfege">'+SOLFEGE[n.letter]+'</div><div class="note-map-position">'+n.pos+'</div>';
-    grid.appendChild(item);
-    renderStaff(item.querySelector(".note-map-staff"),clef,n.letter,n.octave,{width:150,height:125});
-  });
-}
+  var html = '<div class="deck">';
+  html += '  <div class="deck-header">';
+  html += '    <div>';
+  html += '      <div class="eyebrow">Hồ Sơ Nghệ Sĩ · Trang '+(p+1)+' / 3</div>';
+  html += '      <h1 class="h-serif">' + titles[p] + '</h1>';
+  html += '    </div>';
+  html += buildPagerHTML(p, 3, "prof");
+  html += '  </div>';
 
-function theoryChip(title, example, desc){
-  return '<div class="theory-chip"><strong>'+title+'</strong><span>'+example+'</span><div style="margin-top:7px;color:var(--text-2);font-size:12px;">'+desc+'</div></div>';
+  html += '  <div class="deck-body" id="profBody"></div>';
+
+  html += '  <div class="deck-footer">';
+  html += '    <span class="page-indicator">Dữ liệu luyện tập được lưu tự động ngay trên trình duyệt của bạn.</span>';
+  html += '    <button class="btn btn-ghost btn-sm" id="btnResetData">Đặt lại dữ liệu</button>';
+  html += '  </div>';
+  html += '</div>';
+
+  document.getElementById("app").innerHTML = html;
+  bindPager("prof", p, 3, function(np){ state.profilePage = np; renderProfile(); });
+  document.getElementById("btnResetData").addEventListener("click", function(){
+    if(confirm("Bạn có chắc muốn đặt lại toàn bộ điểm XP và thống kê về ban đầu?")){
+      profile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+      saveAll();
+      render();
+      toast("Đã đặt lại hồ sơ luyện tập.");
+    }
+  });
+
+  var body = document.getElementById("profBody");
+  if(p === 0){
+    var acc = profile.totalQuestions ? Math.round((profile.totalCorrect / profile.totalQuestions) * 100) + "%" : "—";
+    var earAcc = profile.earTotal ? Math.round((profile.earCorrect / profile.earTotal) * 100) + "%" : "—";
+    var sHtml = '<div class="stats-row">';
+    sHtml += '<div class="stat-box"><div class="stat-label">Tổng Câu Đã Luyện</div><div class="stat-val">'+profile.totalQuestions+'</div><div class="stat-sub">'+profile.totalCorrect+' câu chính xác</div></div>';
+    sHtml += '<div class="stat-box"><div class="stat-label">Tỷ Lệ Chính Xác</div><div class="stat-val">'+acc+'</div><div class="stat-sub">toàn thời gian</div></div>';
+    sHtml += '<div class="stat-box"><div class="stat-label">Cảm Âm (Luyện Tai)</div><div class="stat-val">'+earAcc+'</div><div class="stat-sub">'+profile.earCorrect+' / '+profile.earTotal+' câu nghe</div></div>';
+    sHtml += '<div class="stat-box"><div class="stat-label">Hợp Âm Nhận Diện</div><div class="stat-val">'+profile.chordCorrect+'</div><div class="stat-sub">hợp âm đoán chuẩn</div></div>';
+    sHtml += '</div>';
+
+    sHtml += '<div class="card"><div class="opt-group-label">Độ chính xác theo từng nốt nhạc</div>';
+    LETTERS.forEach(function(l){
+      var ns = profile.noteStats[l] || { correct:0, total:0 };
+      var pct = ns.total ? Math.round((ns.correct / ns.total) * 100) : 0;
+      sHtml += '<div class="bar-row"><span class="bar-lbl">'+SOLFEGE[l]+'</span><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div><span class="bar-pct">'+(ns.total ? pct+"%" : "—")+'</span></div>';
+    });
+    sHtml += '</div>';
+    body.innerHTML = sHtml;
+  }
+  else if(p === 1){
+    if(!profile.sessions.length){
+      body.innerHTML = '<div class="card" style="text-align:center;padding:36px;"><div class="h-serif" style="font-size:24px;">Chưa có phiên luyện tập nào</div><p style="font-size:13px;color:var(--text-2);margin-top:6px;">Hãy hoàn thành một bài Đọc Khuông hoặc Luyện Tai để ghi dấu lịch sử.</p></div>';
+    } else {
+      var rows = profile.sessions.slice(0, 8).map(function(s){
+        var d = new Date(s.date);
+        var ds = d.toLocaleDateString("vi-VN") + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+        return '<tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:8px;">'+ds+'</td><td style="padding:8px;"><b>'+s.label+'</b></td><td style="padding:8px;">'+s.correct+'/'+s.questions+'</td><td style="padding:8px;color:var(--accent-text);font-weight:700;">'+s.accuracy+'%</td><td style="padding:8px;">'+s.score+' XP</td></tr>';
+      }).join("");
+      body.innerHTML = '<div class="card"><table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;"><thead><tr style="color:var(--text-2);border-bottom:1px solid var(--border);"><th style="padding:8px;">Thời gian</th><th style="padding:8px;">Nội dung</th><th style="padding:8px;">Đúng</th><th style="padding:8px;">Chính xác</th><th style="padding:8px;">Điểm</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    }
+  }
+  else {
+    var aHtml = '<div class="ach-grid">';
+    ACHIEVEMENTS_DEF.forEach(function(a){
+      var un = profile.achievements[a.id];
+      aHtml += '<div class="ach-item '+(un?"":"locked")+'">';
+      aHtml += '  <div class="ach-icon">'+a.code+'</div>';
+      aHtml += '  <div><div style="font-size:13.5px;font-weight:700;">'+a.title+'</div><div style="font-size:11.5px;color:var(--text-2);margin-top:2px;">'+a.desc+'</div></div>';
+      aHtml += '</div>';
+    });
+    aHtml += '</div>';
+    body.innerHTML = aHtml;
+  }
 }
 
 /* ============================================================
-   MAIN RENDER SWITCH
+   MASTER RENDER & KEYBOARD SHORTCUTS
    ============================================================ */
 function render(){
   renderNav();
-  if(state.route==="home") renderHome();
-  else if(state.route==="setup") renderSetup();
-  else if(state.route==="quiz") renderQuiz();
-  else if(state.route==="results") renderResults();
-  else if(state.route==="stats") renderStats();
-  else if(state.route==="achievements") renderAchievements();
-  else if(state.route==="practice") renderPractice();
-  else if(state.route==="theory") renderTheory();
+  if(state.route === "home") renderHome();
+  else if(state.route === "sight") renderSightSetup();
+  else if(state.route === "ear") renderEarSetup();
+  else if(state.route === "quiz") renderQuiz();
+  else if(state.route === "results") renderResults();
+  else if(state.route === "theory") renderTheory();
+  else if(state.route === "practice") renderPractice();
+  else if(state.route === "profile") renderProfile();
 }
 
-/* ============================================================
-   KEYBOARD SHORTCUTS
-   ============================================================ */
 document.addEventListener("keydown", function(e){
-  if(state.route==="quiz" && state.quiz && state.quiz.awaitingAnswer){
-    var idx = "1234567".indexOf(e.key);
-    if(idx>=0 && idx<7){ submitAnswer(LETTERS[idx]); return; }
-    var letterKeys = { c:"C", d:"D", e:"E", f:"F", g:"G", a:"A", b:"B" };
-    if(letterKeys[e.key.toLowerCase()]) submitAnswer(letterKeys[e.key.toLowerCase()]);
+  if(e.repeat) return;
+  var k = e.key.toUpperCase();
+
+  /* Quiz shortcuts */
+  if(state.route === "quiz" && state.quiz){
+    if(e.code === "Space" && state.quiz.kind === "ear"){
+      e.preventDefault();
+      playCurrentEarPrompt(false);
+      return;
+    }
+    if(state.quiz.awaiting){
+      var idx = "1234567".indexOf(e.key);
+      if(idx >= 0 && state.quiz.currentQ.options[idx]){
+        submitQuizAnswer(state.quiz.currentQ.options[idx].id);
+        return;
+      }
+      if(LETTERS.indexOf(k) >= 0 && (state.quiz.kind === "sight" || state.quiz.cfg.earType === "note")){
+        submitQuizAnswer(k);
+        return;
+      }
+    }
+  }
+
+  /* Page navigation with Left / Right arrows on paginated decks */
+  if(state.route === "theory"){
+    if(e.key === "ArrowRight" && state.theoryPage < 4){ state.theoryPage++; renderTheory(); return; }
+    if(e.key === "ArrowLeft" && state.theoryPage > 0){ state.theoryPage--; renderTheory(); return; }
+  }
+  if(state.route === "profile"){
+    if(e.key === "ArrowRight" && state.profilePage < 2){ state.profilePage++; renderProfile(); return; }
+    if(e.key === "ArrowLeft" && state.profilePage > 0){ state.profilePage--; renderProfile(); return; }
+  }
+
+  /* Playable keyboard shortcuts on Home / Studio */
+  if(state.route === "home" || (state.route === "theory" && state.theoryPage === 2)){
+    var wMatch = WHITE_LAYOUT.find(function(w){ return w.key === k; });
+    var bMatch = BLACK_LAYOUT.find(function(b){ return b.key === k; });
+    var targetMidi = wMatch ? wMatch.midi : (bMatch ? bMatch.midi : null);
+    if(targetMidi){
+      var el = document.querySelector('#pianoKeysWrap [data-midi="'+targetMidi+'"]');
+      if(el) el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    }
   }
 });
 
-/* ============================================================
-   INIT
-   ============================================================ */
-loadAll().then(async function(){
-  await vexflowReady;
-  render();
-});
+loadAll();
+vexflowReady.then(function(){ render(); });
 
 })();
 </script>
